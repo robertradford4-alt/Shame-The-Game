@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "shame-game",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["serve.py", "8778"],
+      "port": 8778
+    }
+  ]
+}

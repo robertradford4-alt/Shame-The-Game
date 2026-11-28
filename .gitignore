@@ -1,0 +1,16 @@
+# Blender's automatic backup copies (the .blend files themselves are kept)
+*.blend1
+*.blend2
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Half-written downloads from the voice batch
+*.part
+
+# Local-only settings and OS clutter
+.claude/settings.local.json
+Thumbs.db
+desktop.ini
+.DS_Store
