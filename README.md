@@ -1,5 +1,7 @@
 # Shame: Beverly Hills Heat — Case 1 playable slice
 
+Web game and PC game.
+
 A first-person, Nancy Drew–style detective game. This folder is the vertical slice from the design doc:
 **Case 1, "The Rodeo Drive Sighting."** It runs in any modern browser with no build step and no installs.
 
