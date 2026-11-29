@@ -137,7 +137,7 @@ export const VOICE = new Set([
   'shame-0gfglr9',
   'shame-0gmhdxm',
   'shame-0hmeht6',
-  'shame-0hxedf2',
+  'shame-0hu4d79',
   'shame-0ibpfyd',
   'shame-0iq3cyx',
   'shame-0ixlx2d',

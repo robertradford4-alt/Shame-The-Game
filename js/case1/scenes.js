@@ -79,7 +79,7 @@ export const SCENES = {
       { id: 'chalk', ...spot('stairwell', 'chalk', { x: 620, y: 700, w: 420, h: 120 }), kind: 'look', label: 'Chalk outline',
         do: (g) => g.bark('Chalk outline at the bottom of the stairs. Face up, arms neat. Real neat, for a fall.') },
       { id: 'bag', ...spot('stairwell', 'bag', { x: 1110, y: 550, w: 230, h: 180 }), kind: 'look', label: 'Evidence box',
-        do: (g) => (g.flag('bag_open') ? g.closeup('bag') : g.bark('Evidence bag. Daniels is watching it like a hawk with a pension.')) },
+        do: (g) => (g.flag('bag_open') ? g.closeup('bag') : g.bark('Evidence box. Daniels is watching it like a hawk with a pension.')) },
       { id: 'door', ...spot('stairwell', 'door', { x: 34, y: 214, w: 160, h: 430 }), kind: 'go', label: 'Back to the lobby', do: (g) => g.go('lobby') },
     ],
     onEnter: (g) => firstVisit(g, 'stairs', 'Service stairs. Cold, ugly, and not one camera pointed this way. Interesting.'),
