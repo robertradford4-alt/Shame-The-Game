@@ -15,6 +15,9 @@ const CAST = {
   wayman:  { skin: '#5a3a22', hair: 'beanie', hairColor: '#2a6e4a', outfit: 'loud', suit: '#c9761f', shirt: '#3b1d5a', bg: ['#203a3a', '#060c0c'], extras: ['chain', 'foreheadShades', 'grin'] },
   daniels: { skin: '#d9a982', hair: 'cap', hairColor: '#0f1a33', outfit: 'uniform', suit: '#14213d', shirt: '#cfd6e6', bg: ['#1a2438', '#06080c'], extras: ['badge'] },
   mendoza: { skin: '#b98457', hair: 'slick', hairColor: '#0b0a09', outfit: 'suit', suit: '#e8e2d4', shirt: '#111', tie: '#111', bg: ['#4a1010', '#0a0303'], extras: ['ring'] },
+  miller:  { skin: '#9a6a48', hair: 'short', hairColor: '#4a3a2c', outfit: 'suit', suit: '#5b5446', shirt: '#d8d0bc', tie: '#3a2a4a', bg: ['#2a3340', '#07090c'], extras: ['mustache'], mustache: '#4a3a2c' },
+  ricky:   { skin: '#b07a50', hair: 'slick', hairColor: '#0e0c0b', outfit: 'leather', suit: '#1e1410', shirt: '#7a1e1e', bg: ['#3a1a14', '#0a0504'], extras: ['chain', 'sweat'] },
+  bartender: { skin: '#c49270', hair: 'horseshoe', hairColor: '#6a6a6a', outfit: 'vest', suit: '#2a2a2a', shirt: '#e6e0d2', bg: ['#3a2210', '#0a0604'], extras: ['mustache'], mustache: '#777' },
   narr:    { skin: '#333', hair: 'bald', outfit: 'suit', suit: '#111', shirt: '#111', bg: ['#222', '#000'], extras: [] },
 };
 

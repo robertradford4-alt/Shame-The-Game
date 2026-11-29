@@ -8,8 +8,9 @@ Run from the game folder (shame-beverly-hills-heat), after setting your key once
     python tools/elevenlabs_voice.py               everything still missing (stops before going over --budget)
     python tools/elevenlabs_voice.py --only peaches,sunny
     python tools/elevenlabs_voice.py --redo shame-143l25x,dez-0abc123    make these lines again
+    python tools/elevenlabs_voice.py --case 2 --plan                      Chapter 2's script (voice/Case-2/)
 
-Takes are saved as voice/Case-1/takes/<line id>.mp3 (kept, so nothing is paid for twice), then converted into
+Takes are saved as voice/Case-<n>/takes/<line id>.mp3 (kept, so nothing is paid for twice), then converted into
 assets/audio/voice/ with tools/convert_audio.py --voice. Lines that already play in the game are skipped.
 Uses only the Python standard library for the API calls; the conversion step needs:  pip install soundfile numpy
 """
@@ -23,8 +24,9 @@ import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCRIPT = os.path.join(ROOT, 'voice', 'Case-1', 'all-lines.csv')
-TAKES = os.path.join(ROOT, 'voice', 'Case-1', 'takes')
+CASE_N = sys.argv[sys.argv.index('--case') + 1] if '--case' in sys.argv else '1'
+SCRIPT = os.path.join(ROOT, 'voice', f'Case-{CASE_N}', 'all-lines.csv')
+TAKES = os.path.join(ROOT, 'voice', f'Case-{CASE_N}', 'takes')
 IN_GAME = os.path.join(ROOT, 'assets', 'audio', 'voice')
 
 MODEL = 'eleven_flash_v2_5'
@@ -42,6 +44,10 @@ VOICES = {
     'daniels': 'cjVigY5qzO86Huf0OWal',   # Eric
     'wayman':  'iP95p4xoKVk53GoZ742B',   # Chris
     'mendoza': 'pNInz6obpgDQGcFmaJgB',   # Adam
+    # Chapter 2
+    'miller':  'nPczCjzI2devNBz1zQrb',   # Brian: weary detective
+    'ricky':   'yoZ06aMxZJJ28mfd3POQ',   # Sam: raspy, young, scared
+    'bartender': '2EiwWnXFnvU5JabPnv8n', # Clyde: gravelly bar owner
 }
 SPEECH = {'stability': 0.45, 'similarity_boost': 0.8, 'style': 0.0, 'use_speaker_boost': True}
 THOUGHT = {'stability': 0.6, 'similarity_boost': 0.8, 'style': 0.0, 'use_speaker_boost': True}   # calmer inner voice

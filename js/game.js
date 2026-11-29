@@ -1,11 +1,11 @@
 // @ts-check
-// The game API. Case data (js/case1) talks to the engine only through `g`.
+// The game API. Case data (js/case1, js/case2...) talks to the engine only through `g`.
 import { CONFIG } from './config.js';
 import * as store from './state.js';
 import { sfx, music } from './audio.js';
 import { voice } from './voice.js';
 import { fmt } from './util.js';
-import { CASE } from './case1/case.js';
+import { CASES } from './cases.js';
 import { renderScene } from './ui/scene.js';
 import { renderHud } from './ui/hud.js';
 import { toast } from './ui/toast.js';
@@ -24,7 +24,8 @@ import { showResults, showGameOver, showTitle } from './ui/screens.js';
 export const g = {
   /** @type {import('./state.js').State} */
   s: /** @type {any} */ (null),
-  case: CASE,
+  /** The chapter being played (Chapter 1 when nothing is loaded yet). */
+  get case() { return CASES[(g.s && g.s.chapter) || 1]; },
   config: CONFIG,
 
   // ---------- queries ----------
@@ -40,7 +41,7 @@ export const g = {
 
   give(id) {
     if (g.has(id)) return false;
-    const c = CASE.clues[id];
+    const c = g.case.clues[id];
     g.s.clues.push(id);
     sfx.clue();
     toast(c.kind === 'statement' ? 'Statement logged' : 'Clue found', fmt(c.name));
@@ -76,6 +77,9 @@ export const g = {
     g.commit();
   },
 
+  /** Money rules for this chapter: CONFIG.economy with the chapter's overrides (rentDay null = no rent). */
+  econ() { return { ...CONFIG.economy, ...(g.case.economy || {}) }; },
+
   log(who, text) { g.s.log.push({ who, text, day: g.s.day }); },
 
   commit() { store.save(g.s); renderHud(g); g.soundtrack(); },
@@ -83,10 +87,10 @@ export const g = {
   /** Room music + ambience for where we are, and the danger cue once Heat runs high. */
   soundtrack() {
     if (!g.s || g.s.status !== 'playing') return;
-    const a = CASE.audio.scenes[g.s.scene];
+    const a = g.case.audio.scenes[g.s.scene];
     music.set('title', null);
     music.set('scene', a ? a.music : null);
-    music.set('heat', g.s.heat >= CASE.audio.heatMusicAt ? 'high-heat' : null);
+    music.set('heat', g.s.heat >= g.case.audio.heatMusicAt ? 'high-heat' : null);
     music.ambience(a ? (g.s.time >= 2 ? a.night : a.day) : null);
   },
 
@@ -129,9 +133,10 @@ export const g = {
       g.s.composure = {};
       g.s.scene = 'office';
       // Rent
-      if (g.s.day === CONFIG.economy.rentDay) {
-        if (g.s.money >= CONFIG.economy.rent) {
-          g.money(-CONFIG.economy.rent, 'Rent paid. The landlord almost smiled.');
+      const e = g.econ();
+      if (e.rentDay && g.s.day === e.rentDay) {
+        if (g.s.money >= e.rent) {
+          g.money(-e.rent, 'Rent paid. The landlord almost smiled.');
         } else {
           g.lose('evicted');
           return;
@@ -169,13 +174,16 @@ export const g = {
   },
 
   // ---------- lifecycle ----------
-  newGame() {
+  /** @param {number} [chapter] */
+  newGame(chapter = 1) {
     g.s = store.freshState();
+    g.s.chapter = CASES[chapter] ? chapter : 1;
+    Object.assign(g.s, g.case.start || {});
     g.s.dayStart = store.snapshot(g.s);
     store.save(g.s);
     playCutscene(g, 'opening', () => {
-      g.go('office');
-      setTimeout(() => g.bark(CASE.firstBark), 600);
+      g.go(g.s.scene);
+      setTimeout(() => g.bark(g.case.firstBark), 600);
     });
   },
 

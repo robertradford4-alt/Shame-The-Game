@@ -185,7 +185,7 @@ function showChoices(node, nodeId) {
     n++;
     const btn = h('button', { class: 'choice', 'data-n': n },
       h('span', { class: 'tag present' }, TAGS.present),
-      h('span', {}, node.presentText || 'Present evidence that contradicts them'));
+      h('span', {}, fmt(node.presentText || 'Present evidence that contradicts them')));
     btn.addEventListener('click', (e) => { e.stopPropagation(); present(node, nodeId); });
     box.append(btn);
   }

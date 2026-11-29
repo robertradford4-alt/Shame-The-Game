@@ -59,11 +59,10 @@ def trim(d, sr, keep=0.25, floor_db=-50.0):
 
 
 def voice(folder):
-    script = os.path.join(ROOT, 'voice', 'Case-1', 'all-lines.csv')
     known = set()
-    if os.path.exists(script):
+    for script in glob.glob(os.path.join(glob.escape(os.path.join(ROOT, 'voice')), 'Case-*', 'all-lines.csv')):   # every chapter's script
         with open(script, encoding='utf-8-sig') as f:
-            known = {line.split(',')[0].strip('"') for line in f.read().splitlines()[1:]}
+            known |= {line.split(',')[0].strip('"') for line in f.read().splitlines()[1:]}
     out_dir = os.path.join(OUT, 'voice')
     os.makedirs(out_dir, exist_ok=True)
     found = [p for ext in ('*.wav', '*.mp3', '*.flac', '*.ogg') for p in glob.glob(os.path.join(glob.escape(folder), ext))]

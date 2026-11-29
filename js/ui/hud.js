@@ -18,13 +18,15 @@ export function renderHud(g) {
   const dots = h('div', { class: 'time-dots' });
   CONFIG.times.forEach((_, i) => dots.append(h('i', { class: i <= s.time ? 'on' : '' })));
 
-  const rentIn = CONFIG.economy.rentDay - s.day;
+  const e = g.econ();
+  const rentIn = e.rentDay ? e.rentDay - s.day : 0;
 
   const items = [
     h('div', { class: 'hud-chip' }, h('b', {}, `Day ${s.day}`), CONFIG.times[s.time], dots),
     h('div', { class: 'hud-chip' }, fmt(sc ? sc.name : '')),
-    h('div', { class: 'hud-chip', title: `Rent $${CONFIG.economy.rent} due on day ${CONFIG.economy.rentDay}` },
-      h('b', {}, `$${s.money}`), rentIn > 0 ? `rent in ${rentIn}d` : 'rent due'),
+    e.rentDay
+      ? h('div', { class: 'hud-chip', title: `Rent $${e.rent} due on day ${e.rentDay}` }, h('b', {}, `$${s.money}`), rentIn > 0 ? `rent in ${rentIn}d` : 'rent due')
+      : h('div', { class: 'hud-chip', title: 'Money' }, h('b', {}, `$${s.money}`)),
     h('div', { class: 'hud-chip' }, 'Heat', heat),
     h('div', { class: 'hud-spacer' }),
     h('button', { class: 'hud-btn', onclick: () => g.casefile() }, 'Case file'),

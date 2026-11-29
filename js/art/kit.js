@@ -134,4 +134,8 @@ export const PEOPLE_FIG = {
   angela: { skin: '#6e4528', suit: '#f2eee6', hair: 'pixie', hairColor: '#120c0a', pants: '#e9e4da', hat: '#f6f2ea' },
   sunny: { skin: '#4f3220', suit: '#5a4630', shirt: '#d9d2c0', hair: 'short', hairColor: '#8d8a84', pants: '#3f3122' },
   shame: { skin: '#6b4426', suit: '#121212', shirt: '#f2efe8', hair: 'none', pants: '#0d0d0d', shades: true },
+  // Chapter 2 (drawn stand-ins until painted art arrives)
+  miller: { skin: '#9a6a48', suit: '#5b5446', shirt: '#d8d0bc', hair: 'short', hairColor: '#4a3a2c', pants: '#3e392f' },
+  ricky: { skin: '#b07a50', suit: '#1e1410', shirt: '#7a1e1e', hair: 'slick', hairColor: '#0e0c0b', pants: '#1a1a22' },
+  bartender: { skin: '#c49270', suit: '#2a2a2a', shirt: '#e6e0d2', hair: 'horseshoe', hairColor: '#6a6a6a', pants: '#1a1a1a' },
 };

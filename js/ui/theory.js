@@ -67,7 +67,7 @@ export function openTheory(g) {
     btn.addEventListener('click', () => {
       closeModal();
       if (won) {
-        g.money(CONFIG.economy.casePay, `Fee from {sunny}. The lights stay on.`.replace('{sunny}', fmt('{sunny}')));
+        g.money(g.econ().casePay, `Fee from {sunny}. The lights stay on.`.replace('{sunny}', fmt('{sunny}')));
         g.rep('police', 1);
         g.win();
       } else if (g.s.theoryFails > CONFIG.theoryFailsAllowed) {

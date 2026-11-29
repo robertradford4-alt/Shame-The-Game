@@ -9,6 +9,8 @@ import SECURITY from '../renders/security.js';
 import ROOM1114 from '../renders/room1114.js';
 import VALENTIN from '../renders/valentin.js';
 import WAYMAN from '../renders/wayman.js';
+import GRILL from '../renders/grill.js';
+import PEACHES from '../renders/peaches.js';
 import CU_SCUFFS from '../renders/cu_scuffs.js';
 import CU_BAG from '../renders/cu_bag.js';
 import CU_LOG from '../renders/cu_log.js';
@@ -24,6 +26,7 @@ import { spriteAt, SPRITE_DEFS, allArt } from './sprites.js';
 export const RENDERS = {
   office: OFFICE, lobby: LOBBY, valet: VALET, stairwell: STAIRWELL, security: SECURITY, room1114: ROOM1114,
   valentin: VALENTIN, wayman: WAYMAN,
+  grill: GRILL, peaches: PEACHES,   // Chapter 2
   // close-ups (blender/build_closeups.py)
   cu_scuffs: CU_SCUFFS, cu_bag: CU_BAG, cu_log: CU_LOG, cu_glass: CU_GLASS, cu_envelope: CU_ENVELOPE,
   cu_rent: CU_RENT, cu_photo: CU_PHOTO, cu_mirror: CU_MIRROR,
@@ -55,7 +58,7 @@ const FIGURE_LIGHT = { day: 'brightness(0.85) saturate(0.9)', night: 'brightness
  * Layers for a rendered scene.
  * @param {string} key render name
  * @param {number} t time block (0..3)
- * @param {{figures?: Array<[string, any]|false|null|undefined>, props?: string[], variant?: string, fx?: string[]}} [opts]
+ * @param {{figures?: Array<[string, any]|[string, any, {x:number, y:number, height:number}]|false|null|undefined>, props?: string[], variant?: string, fx?: string[]}} [opts]
  *   figures: [markName, figureStyle] pairs, drawn where the Blender mark stands
  *   props:   prop overlays to show (e.g. a glass still on the table)
  */
@@ -69,8 +72,8 @@ export function rendered(key, t, opts = {}) {
     if (p && p.images[v]) extra[p.layer] += img(p.images[v]);
   }
   const figs = (opts.figures || []).filter(Boolean).map((f) => {
-    const [who, style] = /** @type {[string, any]} */ (f);
-    const m = r.marks[who];
+    const [who, style, at] = /** @type {[string, any, any]} */ (f);
+    const m = at || r.marks[who];   // a third entry places someone where the render has no mark
     if (!m) return '';
     return spriteAt(who, m) ?? figure(m.x, m.y, m.height / 505, style);
   }).join('');

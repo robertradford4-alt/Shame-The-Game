@@ -5,6 +5,7 @@ const SAVE_KEY = 'shame-bhh-save-v1';
 
 /**
  * @typedef {Object} State
+ * @property {number} [chapter]   1 = The Rodeo Drive Sighting, 2 = The Restaurant Visit
  * @property {number} day
  * @property {number} time         0..3 index into CONFIG.times
  * @property {number} money

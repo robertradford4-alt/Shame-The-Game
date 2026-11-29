@@ -1,9 +1,13 @@
-# Shame: Beverly Hills Heat — Case 1 playable slice
+# Shame: Beverly Hills Heat — Chapters 1 and 2
 
 Web game and PC game.
 
-A first-person, Nancy Drew–style detective game. This folder is the vertical slice from the design doc:
-**Case 1, "The Rodeo Drive Sighting."** It runs in any modern browser with no build step and no installs.
+A first-person, Nancy Drew–style detective game. It runs in any modern browser with no build step and no installs.
+
+- **Chapter 1 (Case 1), "The Rodeo Drive Sighting."** The vertical slice from the design doc.
+- **Chapter 2, "The Restaurant Visit."** Two weeks later. Detective Miller, a tossed Malibu beach house, a missing Wayman, a photo of Angela in Tijuana, and Ricky at a waterfront bar called Peaches.
+
+The title screen lists every chapter. Finishing Chapter 1 offers Chapter 2. There is one save slot; starting a chapter replaces it (the game asks first).
 
 ## Run it
 
@@ -32,11 +36,13 @@ Progress saves automatically in the browser.
 | --- | --- |
 | `js/config.js` | Title and every character name. Rename the game here. |
 | `js/case1/` | Everything specific to Case 1: clues, scenes and hotspots, dialogue, close-ups, cutscenes, deductions, theory, hints |
+| `js/case2/` | Chapter 2, same shape. It starts at the Pelican Grill with $1,540 and no rent due, and ends when Ricky talks |
+| `js/cases.js` | The list of chapters. Add a chapter folder and list it here |
 | `js/ui/` | The engine: scene view with parallax, dialogue, case file, board, computer, map, theory, cutscenes |
 | `js/art/` | Placeholder art (SVG). Each scene is split into back / mid / front layers so Blender renders can replace them one-for-one |
 | `js/game.js` | The `g` API that case data uses (give a clue, add heat, travel, etc.) |
 
-A new case is a new folder like `js/case1/` with the same shape. The engine doesn't change.
+A new chapter is a new folder like `js/case2/` with the same shape, listed in `js/cases.js`. A chapter can set `start` (scene, money, heat), `economy` (`rentDay: null` turns rent off), and relabel a painted map tag with `tag` on a location.
 
 ## Blender scenes
 
@@ -59,7 +65,9 @@ Each scene renders a `back` layer (the set) and usually a `front` layer (furnitu
 | Security office | `build_security.py` | one | Pruitt beside the desk |
 | Room 1114 | `build_room1114.py` | day, night, tossed | The glass is its own overlay and disappears once taken; "tossed" is used in the closing cutscene |
 | Valentin & Co. | `build_valentin.py` | day, night | Celeste behind the counter; Rodeo Drive through the storefront |
-| Wayman's spot | `build_wayman.py` | one | Wayman seated on a crate; TV and basket in front |
+| Wayman's spot | `build_wayman.py` | one | Wayman seated on a crate; TV and basket in front. Chapter 2 uses it empty |
+| The Pelican Grill | `build_grill.py` | day, night | Chapter 2. Miller in the booth across the table; the table and Angela's photo in front |
+| Peaches (bar) | `build_peaches.py` | one | Chapter 2. Bartender behind the bar, Ricky at the far end; the bar and stools in front |
 
 ### Close-ups
 
@@ -119,7 +127,7 @@ python tools/convert_audio.py "H:\[AetheriaCreative- Body Objects-Custom\Robert 
 
 ## Voice acting
 
-`node tools/voice_script.mjs` writes the recording script to `voice/Case-1/`: `all-lines.csv`, one sheet per actor (`shame.csv`, `peaches.csv`, ...) and a `README.md` with delivery specs for the actors. Every spoken line is in it: dialogue, the choices Shame says, his remarks when you click things, close-up captions and cutscene lines. Narration goes to Shame's actor.
+`node tools/voice_script.mjs` writes the recording script to `voice/Case-1/` (`node tools/voice_script.mjs 2` writes Chapter 2's to `voice/Case-2/`): `all-lines.csv`, one sheet per actor (`shame.csv`, `peaches.csv`, ...) and a `README.md` with delivery specs for the actors. Every spoken line is in it: dialogue, the choices Shame says, his remarks when you click things, close-up captions and cutscene lines. Narration goes to Shame's actor.
 
 Each line's ID comes from its speaker and text (see `js/voice-id.js`). Change a line's words and it gets a new ID, so re-run the script after edits and re-record just the changed lines. Character names are spoken in the recordings, so settle names before recording.
 
@@ -131,12 +139,13 @@ python tools/convert_audio.py --voice "path\to\the\wavs"
 
 That trims each line, evens out loudness across actors, writes `assets/audio/voice/<id>.ogg` and lists the files in `js/voice/manifest.js`. The game plays a line's recording when it comes up, dips the music under it and stops it when the player clicks on. Lines with no recording stay text-only, so voices can arrive a few at a time. The **Voices** slider is in the Sound panel. In the browser console, `shameDebug.voice.unrecorded()` lists the lines you've heard this session that still have no recording.
 
-To make a temporary voice track with ElevenLabs instead, `tools/elevenlabs_voice.py` voices the whole script on Flash v2.5. Each character's voice is set in `VOICES` at the top of the file, and the key is read from the `ELEVENLABS_API_KEY` environment variable. `--plan` shows the credit cost without spending anything, and `--test` makes one short line per character. A plain run makes everything still missing and converts it into the game. Takes are kept in `voice/Case-1/takes/`, so re-running never pays twice.
+To make a temporary voice track with ElevenLabs instead, `tools/elevenlabs_voice.py` voices the whole script on Flash v2.5. Each character's voice is set in `VOICES` at the top of the file, and the key is read from the `ELEVENLABS_API_KEY` environment variable. `--plan` shows the credit cost without spending anything, and `--test` makes one short line per character. A plain run makes everything still missing and converts it into the game. Takes are kept in `voice/Case-1/takes/`, so re-running never pays twice. Add `--case 2` for Chapter 2 (Miller, Ricky and the bartender have their own voices in `VOICES`).
 
 ## What's placeholder
 
 - **Art.** Every location is rendered and Case 1's cast is painted. The map and the title screen are still placeholders.
-- **Voice.** The pipeline is ready; no lines are recorded yet.
+- **Voice.** Case 1 is fully voiced with ElevenLabs. Chapter 2's script is ready in `voice/Case-2/` but not voiced yet.
+- **Chapter 2 cast.** Miller, Ricky, the bartender and Mendoza's two enforcers are drawn stand-ins until painted art arrives. The grill and the bar borrow Case 1 music and ambience (see `js/case2/audio.js`).
 - **Peaches' computer** runs searches but has no minigame yet.
 
 ## Tech notes vs. the design doc

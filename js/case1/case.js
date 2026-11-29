@@ -8,7 +8,9 @@ import { CUTSCENES } from './cutscenes.js';
 import { AUDIO } from './audio.js';
 
 export const CASE = {
+  name: 'The Rodeo Drive Sighting',
   title: 'Case 1 · The Rodeo Drive Sighting',
+  nextText: 'Next: Chapter 2, "The Restaurant Visit." Two weeks later. {angela} is gone, a Malibu beach house has been torn apart, and {wayman} has stopped answering his door.',
   summary:
     'Marcus Bell, a jewelry courier, was found dead in the service stairwell of the Hotel Belcourt at 9:40 PM. Downtown calls it a fall. {sunny} doesn\'t. The same night, on the same block: {angela}, back in town after years gone. Find out what really happened to Marcus, then call {sunny} with a theory you can prove.',
   firstBark: "Two grand, a dead courier, and my ex in a white hat. Let's go to work. *(Click things to look closer. The door takes you around town.)*",

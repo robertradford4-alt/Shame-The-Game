@@ -122,7 +122,7 @@ export const CUTSCENES = {
     },
     {
       art: nightArt(),
-      caption: 'To be continued · Chapter 2: Old Friends, New Lies',
+      caption: 'To be continued · Chapter 2: The Restaurant Visit',
       lines: [['narr', '*Outside, a car starts its engine. It doesn\'t turn its lights on.*']],
     },
   ],
