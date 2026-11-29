@@ -7,6 +7,8 @@ import math
 import os
 import sys
 
+import bpy
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import Build  # noqa: E402
 
@@ -28,7 +30,19 @@ M.update({
     "crate": b.wood("Crate", (0.15, 0.09, 0.04), (0.3, 0.2, 0.1), stretch=14, axis=(0.07, 1, 1)),
     "bag": P("EvidenceBag", (0.72, 0.62, 0.45), rough=0.85),
     "extinguisher": P("Extinguisher", (0.55, 0.02, 0.02), rough=0.25),
+    "paintedSteel": b.grime("PaintedSteel", (0.2, 0.21, 0.22), (0.12, 0.125, 0.13), scale=6, rough=0.5),
+    "doorFrameSteel": b.grime("DoorFrameSteel", (0.16, 0.17, 0.18), (0.09, 0.09, 0.1), scale=5, rough=0.45),
+    "darkGlass": P("DarkGlass", (0.01, 0.012, 0.012), rough=0.08),
+    "barBlack": P("PushBar", (0.02, 0.02, 0.022), rough=0.3, metal=0.6),
+    "plate": b.grime("SignPlate", (0.78, 0.74, 0.64), (0.55, 0.5, 0.4), scale=8, rough=0.55),
+    "screw": P("Screw", (0.35, 0.33, 0.3), rough=0.3, metal=1.0),
+    "boxMetal": b.grime("EvidenceBoxMetal", (0.62, 0.61, 0.58), (0.44, 0.4, 0.34), scale=10, rough=0.4),
+    "pedestal": b.grime("Pedestal", (0.2, 0.11, 0.05), (0.09, 0.05, 0.025), scale=6, rough=0.42),
+    "label": b.grime("EvidenceLabel", (0.86, 0.81, 0.68), (0.66, 0.6, 0.46), scale=9, rough=0.7),
 })
+for key in ("paintedSteel", "doorFrameSteel", "boxMetal"):
+    M[key].node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 0.55
+BOLD = bpy.data.fonts.load("C:/Windows/Fonts/ariblk.ttf", check_existing=True)
 
 # ------------------------------------------------------------------ shell
 b.box("Floor", (0, -1.5, -0.05), (7, 7, 0.1), M["concrete"])
@@ -95,13 +109,31 @@ for k in range(3):
     b.text(f"TapeText{k}", "POLICE LINE  DO NOT CROSS", (x0 + (X1 - X0) / 6, Y0 + 0.345, 1.05 - (0.04 if k == 1 else 0)), 0.032, M["ink"], rot=(math.radians(90), 0.05 * (k - 1), 0))
 
 # ------------------------------------------------------------------ lobby door + extinguisher
-DX = -1.6
-b.box("LobbyDoorFrame", (DX, 1.58, 1.1), (1.05, 0.06, 2.25), M["steelDoor"], hotspot="door")
-b.box("LobbyDoor", (DX, 1.55, 1.05), (0.9, 0.05, 2.1), M["steelDoor"], hotspot="door")
-b.box("LobbyDoorWin", (DX, 1.52, 1.6), (0.3, 0.01, 0.4), M["pane"], hotspot="door")
-b.box("LobbyDoorBar", (DX, 1.5, 1.0), (0.7, 0.04, 0.05), M["chrome"], hotspot="door")
-b.box("LobbySign", (DX, 1.58, 2.45), (0.6, 0.02, 0.18), M["paper"], hotspot="door")
-b.text("LobbySignText", "LOBBY", (DX, 1.565, 2.45), 0.11, M["ink"], hotspot="door")
+# painted steel door: LOBBY plate screwed to the top, small dark window in a screwed frame, black push bar
+DX, DY = -1.6, 1.55
+b.box("LobbyDoorFrame", (DX, DY + 0.03, 1.1), (1.08, 0.06, 2.26), M["doorFrameSteel"], hotspot="door", bevel=0.01)
+b.box("LobbyDoor", (DX, DY, 1.05), (0.92, 0.05, 2.1), M["paintedSteel"], hotspot="door", bevel=0.006)
+b.box("LobbyDoorSeam", (DX, DY - 0.026, 1.05), (0.9, 0.002, 2.08), M["doorFrameSteel"], hotspot="door")
+b.box("LobbyDoorFace", (DX, DY - 0.027, 1.05), (0.86, 0.002, 2.04), M["paintedSteel"], hotspot="door")
+# sign plate with corner screws
+PZ = 1.86
+b.box("LobbySign", (DX, DY - 0.032, PZ), (0.56, 0.008, 0.16), M["plate"], hotspot="door", bevel=0.004)
+t = b.text("LobbySignText", "LOBBY", (DX, DY - 0.037, PZ), 0.115, M["ink"], hotspot="door")
+t.data.font = BOLD
+for sx in (-1, 1):
+    for sz in (-1, 1):
+        b.cyl(f"SignScrew{sx}{sz}", (DX + sx * 0.25, DY - 0.037, PZ + sz * 0.055), 0.007, 0.004, M["screw"], rot=(math.radians(90), 0, 0))
+# window: steel surround, dark glass, a screw in each corner
+WZ = 1.45
+b.box("LobbyDoorWinFrame", (DX, DY - 0.032, WZ), (0.26, 0.012, 0.38), M["doorFrameSteel"], hotspot="door", bevel=0.004)
+b.box("LobbyDoorWin", (DX, DY - 0.039, WZ), (0.2, 0.004, 0.32), M["darkGlass"], hotspot="door")
+for sx in (-1, 1):
+    for sz in (-1, 1):
+        b.cyl(f"WinScrew{sx}{sz}", (DX + sx * 0.115, DY - 0.04, WZ + sz * 0.172), 0.006, 0.004, M["screw"], rot=(math.radians(90), 0, 0))
+# push bar
+b.box("LobbyDoorBar", (DX, DY - 0.05, 1.0), (0.52, 0.035, 0.045), M["barBlack"], hotspot="door", bevel=0.006)
+for sx in (-1, 1):
+    b.box(f"LobbyDoorBarMount{sx}", (DX + sx * 0.28, DY - 0.035, 1.0), (0.05, 0.035, 0.06), M["barBlack"], hotspot="door", bevel=0.005)
 b.cyl("Extinguisher", (-0.55, 1.5, 0.75), 0.08, 0.5, M["extinguisher"])
 b.box("ExtSign", (-0.55, 1.59, 1.25), (0.2, 0.01, 0.2), M["extinguisher"])
 
@@ -113,12 +145,19 @@ for sx in (-0.5, 0.5):
 
 # ------------------------------------------------------------------ evidence crate (front layer) + Daniels
 CX, CY = -1.25, -0.85
-b.box("Crate", (CX, CY, 0.25), (0.7, 0.55, 0.5), M["crate"], coll="front", hotspot="bag", bevel=0.01)
-for zz in (0.12, 0.38):
-    b.box(f"CrateSlat{zz}", (CX, CY - 0.28, zz), (0.72, 0.02, 0.06), M["crate"], coll="front", hotspot="bag")
-b.box("EvidenceBag", (CX + 0.05, CY, 0.62), (0.45, 0.32, 0.22), M["bag"], coll="front", hotspot="bag", bevel=0.03, rot=(0, 0, 0.15))
-b.box("BagLabel", (CX + 0.03, CY - 0.162, 0.64), (0.2, 0.005, 0.08), M["extinguisher"], coll="front", hotspot="bag", rot=(0, 0, 0.15))
-b.text("BagLabelText", "EVIDENCE", (CX + 0.03, CY - 0.168, 0.64), 0.035, M["white"], coll="front", hotspot="bag", rot=(math.radians(90), 0, 0.15))
+# worn brown two-tier pedestal
+b.box("PedestalBase", (CX, CY, 0.16), (0.7, 0.56, 0.32), M["pedestal"], coll="front", hotspot="bag", bevel=0.012)
+b.box("PedestalTop", (CX, CY, 0.41), (0.76, 0.62, 0.18), M["pedestal"], coll="front", hotspot="bag", bevel=0.015)
+# brushed metal evidence box: base, slightly larger lid, chamfered corners, cream label
+EZ = 0.5
+base = b.box("EvidenceBoxBase", (CX, CY, EZ + 0.065), (0.5, 0.36, 0.13), M["boxMetal"], coll="front", hotspot="bag", bevel=0.022)
+lid = b.box("EvidenceBoxLid", (CX, CY, EZ + 0.155), (0.51, 0.37, 0.055), M["boxMetal"], coll="front", hotspot="bag", bevel=0.026)
+for ob in (base, lid):
+    ob.modifiers["Bevel"].segments = 1          # a crisp chamfer, like the reference
+b.box("EvidenceBoxSeam", (CX, CY, EZ + 0.128), (0.495, 0.355, 0.004), M["black"], coll="front", hotspot="bag")
+b.box("BagLabel", (CX, CY - 0.182, EZ + 0.065), (0.32, 0.004, 0.075), M["label"], coll="front", hotspot="bag", bevel=0.003)
+t = b.text("BagLabelText", "EVIDENCE", (CX, CY - 0.185, EZ + 0.065), 0.05, M["ink"], coll="front", hotspot="bag")
+t.data.font = BOLD
 b.mark("daniels", (-0.4, 0.95, 0.0), 1.8)
 
 # ------------------------------------------------------------------ camera + light
