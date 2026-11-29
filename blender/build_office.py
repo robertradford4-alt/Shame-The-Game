@@ -21,7 +21,7 @@ import math
 import os
 import random
 import sys
-from mathutils import Vector
+from mathutils import Euler, Vector
 from bpy_extras.object_utils import world_to_camera_view
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -185,6 +185,12 @@ M = {
     "lampGreen": principled("LampGreen", (0.04, 0.22, 0.1), rough=0.15),
     "lampGlow": principled("LampGlow", (1, 0.8, 0.5), emit=(1.0, 0.62, 0.3), strength=6),
     "crt": principled("CRTCase", (0.62, 0.58, 0.48), rough=0.5),
+    "alu": principled("Aluminium", (0.78, 0.79, 0.8), rough=0.28, metal=0.9),
+    "screenGlass": principled("ScreenGlass", (0.006, 0.006, 0.008), rough=0.14),
+    "ibuzzScreen": principled("IBuzzScreen", (0.01, 0.012, 0.02), rough=0.2, emit=(0.12, 0.2, 0.45), strength=0.12),
+    "ibuzzOrange": principled("IBuzzOrange", (0.95, 0.42, 0.04), rough=0.4),
+    "keycap": principled("Keycap", (0.9, 0.9, 0.9), rough=0.45),
+    "execLeather": principled("ExecLeather", (0.018, 0.018, 0.02), rough=0.32),
     "crtScreen": principled("CRTScreen", (0.01, 0.03, 0.015), rough=0.1, emit=(0.25, 1.0, 0.4), strength=1.8),
     "metal": principled("FileCabinet", (0.18, 0.2, 0.17), rough=0.45, metal=0.6),
     "blind": principled("Blinds", (0.42, 0.36, 0.28), rough=0.6),
@@ -286,6 +292,39 @@ def curve_string(name, pts, mat, coll=ROOM, radius=0.004):
     return link(obj, coll)
 
 
+def image_plane(name, path, center, size, coll=ROOM, rot=(math.radians(90), 0, 0), rough=0.6, glow=0.0, hotspot=None):
+    """A picture laid on a surface. Default rotation stands it upright, facing the camera (-Y).
+    glow > 0 lets it light itself a little (a sign backlit by the hallway)."""
+    m = bpy.data.materials.new(name + "Mat")
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = nt.nodes["Principled BSDF"]
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(path, check_existing=True)
+    tex.interpolation = "Cubic"
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = rough
+    if glow:
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Emission Color"])
+        bsdf.inputs["Emission Strength"].default_value = glow
+    me = bpy.data.meshes.new(name)
+    hw, hh = size[0] / 2, size[1] / 2
+    me.from_pydata([(-hw, -hh, 0), (hw, -hh, 0), (hw, hh, 0), (-hw, hh, 0)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new(name="UVMap")
+    for loop, co in zip(uv.data, [(0, 0), (1, 0), (1, 1), (0, 1)]):
+        loop.uv = co
+    obj = bpy.data.objects.new(name, me)
+    obj.location = center
+    obj.rotation_euler = rot
+    me.materials.append(m)
+    if hotspot:
+        obj["hotspot"] = hotspot
+    return link(obj, coll)
+
+
+TEX = os.path.join(HERE, "tex")
+
+
 def empty(name, loc, coll=MARKS):
     e = bpy.data.objects.new(name, None)
     e.location = loc
@@ -357,31 +396,13 @@ for i, (px, py) in enumerate([(-1.5, 10), (3.2, 11), (6.0, 12.5)]):
         frond = box(f"Palm{i}_{k}", (px + math.cos(a) * 0.9, py + math.sin(a) * 0.4, 6.0 - abs(math.sin(a)) * 0.3), (1.8, 0.25, 0.03), M["black"], coll=CITY,
                     rot=(0.2 * math.sin(a), -0.35, a))
 
-# ------------------------------------------------------------------ corkboard
-CB_X, CB_Z, CB_W, CB_H = -2.7, 1.8, 1.9, 1.25
-box("CorkFrame", (CB_X, D - 0.03, CB_Z), (CB_W + 0.1, 0.05, CB_H + 0.1), M["frame"], bevel=0.01, hotspot="board")
-box("Cork", (CB_X, D - 0.057, CB_Z), (CB_W, 0.01, CB_H), M["cork"], hotspot="board")
-notes = [
-    (-0.62, 0.32, 0.36, 0.26, "paper", "MARCUS\nBELL", -4),
-    (-0.08, 0.36, 0.4, 0.3, "paper", "BELCOURT\n9:40 PM", 3),
-    (0.55, 0.3, 0.3, 0.36, "paperY", "?", -2),
-    (-0.5, -0.25, 0.46, 0.32, "paper", "RODEO DR\nWHITE HAT", 2),
-    (0.15, -0.28, 0.44, 0.34, "paperP", "MENDOZA?", -3),
-    (0.62, -0.32, 0.26, 0.34, "paper", "", 5),
-]
-pins = []
-for i, (nx, nz, nw, nh, mat, label, rot) in enumerate(notes):
-    cx, cz = CB_X + nx, CB_Z + nz
-    box(f"Note{i}", (cx, D - 0.066, cz), (nw, 0.004, nh), M[mat], rot=(0, math.radians(rot), 0), hotspot="board")
-    if label:
-        text(f"NoteText{i}", label, (cx, D - 0.07, cz - 0.01), 0.055 if label != "?" else 0.22, M["inkRed"] if "MENDOZA" in label else M["ink"],
-             rot=(math.radians(90), math.radians(-rot), 0))
-    pin = (cx, D - 0.085, cz + nh / 2 - 0.035)
-    sphere(f"Pin{i}", pin, 0.014, M["inkRed"])
-    pins.append(Vector(pin))
-for i, (a, b) in enumerate([(0, 1), (1, 4), (3, 4), (0, 3), (2, 4)]):
-    mid = (pins[a] + pins[b]) / 2 + Vector((0, -0.01, -0.12))
-    curve_string(f"String{i}", [pins[a], mid, pins[b]], M["string"])
+# ------------------------------------------------------------------ bulletin board
+# The board is a painted picture (blender/tex/office_board.webp): frame, case cards, pins and red string included.
+CB_X, CB_Z = -2.7, 1.8
+CB_W = 2.05
+CB_H = CB_W * 1003 / 1568          # keep the picture's proportions
+box("BoardBacking", (CB_X, D - 0.025, CB_Z), (CB_W + 0.02, 0.04, CB_H + 0.02), M["frame"], bevel=0.008, hotspot="board")
+image_plane("BulletinBoard", os.path.join(TEX, "office_board.webp"), (CB_X, D - 0.047, CB_Z), (CB_W, CB_H), rough=0.75, hotspot="board")
 
 # ------------------------------------------------------------------ door
 DR_X = -0.75
@@ -389,12 +410,11 @@ box("DoorFrame_L", (DR_X - 0.52, D - 0.03, 1.1), (0.08, 0.1, 2.2), M["trim"])
 box("DoorFrame_R", (DR_X + 0.52, D - 0.03, 1.1), (0.08, 0.1, 2.2), M["trim"])
 box("DoorFrame_T", (DR_X, D - 0.03, 2.22), (1.12, 0.1, 0.08), M["trim"])
 box("Door", (DR_X, D - 0.01, 1.08), (0.96, 0.05, 2.16), M["door"], hotspot="door")
-box("DoorGlass", (DR_X, D - 0.04, 1.6), (0.74, 0.01, 0.8), M["frost"], hotspot="door")
+# the window is the sign itself (blender/tex/office_door_sign.png), glowing faintly from the hallway light behind it
+SIGN_H = 0.92
+image_plane("DoorSignGlass", os.path.join(TEX, "office_door_sign.png"), (DR_X, D - 0.041, 1.56), (SIGN_H * 410 / 597, SIGN_H), rough=0.25, glow=0.35, hotspot="door")
 # hallway light behind the frosted glass
 box("HallGlow", (DR_X, D + 0.3, 1.6), (0.9, 0.02, 1.0), M["hallGlow"])
-# lettering is painted for the hallway, so from inside it reads backwards
-text("DoorSign1", "SHAME", (DR_X, D - 0.047, 1.72), 0.15, M["ink"], rot=(math.radians(90), 0, math.radians(180)))
-text("DoorSign2", "INVESTIGATIONS", (DR_X, D - 0.047, 1.55), 0.072, M["ink"], rot=(math.radians(90), 0, math.radians(180)))
 cyl("DoorKnob", (DR_X + 0.38, D - 0.07, 1.0), 0.035, 0.06, M["brass"], rot=(math.radians(90), 0, 0))
 # coat rack with fedora
 cyl("CoatRack", (0.0, D - 0.35, 0.95), 0.025, 1.9, M["frame"])
@@ -404,14 +424,51 @@ cyl("FedoraCrown", (0.0, D - 0.35, 1.93), 0.11, 0.13, M["fedora"], r2=0.09)
 cyl("Trenchcoat", (0.0, D - 0.42, 1.3), 0.24, 0.95, M["trench"], r2=0.14)
 cyl("CoatCollar", (0.0, D - 0.42, 1.8), 0.15, 0.08, M["trench"], r2=0.08)
 
-# client chair facing Shame's desk
+# client chair facing Shame's desk: black leather executive chair, chrome arms, five-star chrome base
 CH = Vector((0.45, 0.75, 0))
-box("ChairSeat", (CH.x, CH.y, 0.46), (0.55, 0.52, 0.1), M["leatherChair"], bevel=0.03)
-box("ChairBack", (CH.x, CH.y + 0.25, 0.85), (0.55, 0.08, 0.7), M["leatherChair"], bevel=0.04)
-for dx in (-0.24, 0.24):
-    for dy in (-0.22, 0.22):
-        box(f"ChairLeg{dx}{dy}", (CH.x + dx, CH.y + dy, 0.2), (0.04, 0.04, 0.42), M["frame"])
-    box(f"ChairArm{dx}", (CH.x + dx * 1.15, CH.y, 0.66), (0.07, 0.5, 0.05), M["frame"], bevel=0.01)
+LEAN = math.radians(-9)            # back reclines away from the camera
+blk = M["execLeather"]
+
+
+def soft(obj, segments=6):
+    """Rounder bevels: padded leather rather than a box."""
+    obj.modifiers["Bevel"].segments = segments
+    return obj
+
+
+def back_part(name, local_z, size, bevel):
+    """Place a cushion on the reclined back: local_z is height up the back from the seat."""
+    pivot = Vector((CH.x, CH.y + 0.22, 0.52))
+    off = Vector((0, -size[1] / 2, local_z))
+    off.rotate(Euler((LEAN, 0, 0)))
+    return soft(box(name, pivot + off, size, blk, bevel=bevel, rot=(LEAN, 0, 0)))
+
+
+# base: gas lift, mechanism, five chrome spokes with casters
+cyl("ChairGasLift", (CH.x, CH.y, 0.26), 0.028, 0.3, M["chrome"])
+cyl("ChairGasSleeve", (CH.x, CH.y, 0.16), 0.04, 0.12, M["black"])
+box("ChairMechanism", (CH.x, CH.y, 0.415), (0.24, 0.2, 0.05), M["black"], bevel=0.01)
+for k in range(5):
+    a = k / 5 * math.tau + math.radians(90)
+    tip = Vector((CH.x + math.cos(a) * 0.32, CH.y + math.sin(a) * 0.32, 0.07))
+    box(f"ChairSpoke{k}", (CH.x + math.cos(a) * 0.16, CH.y + math.sin(a) * 0.16, 0.09), (0.33, 0.045, 0.03), M["chrome"], bevel=0.008,
+        rot=(0, math.radians(6), a))
+    sphere(f"ChairCaster{k}", (tip.x, tip.y, 0.035), 0.033, M["black"], scale=(0.7, 1, 1))
+# seat: thick padded cushion with a rolled front edge
+box("ChairSeatBase", (CH.x, CH.y, 0.47), (0.58, 0.54, 0.07), blk, bevel=0.025)
+soft(box("ChairSeat", (CH.x, CH.y - 0.01, 0.54), (0.56, 0.5, 0.1), blk, bevel=0.045))
+soft(box("ChairSeatRoll", (CH.x, CH.y - 0.24, 0.54), (0.56, 0.08, 0.09), blk, bevel=0.04))
+# back: shell plus three stacked tufted cushions and a pillow headrest
+back_part("ChairBackShell", 0.42, (0.6, 0.08, 0.88), 0.04)
+for i, (z, h, w) in enumerate(((0.15, 0.26, 0.58), (0.39, 0.24, 0.56), (0.6, 0.2, 0.5))):
+    back_part(f"ChairBackCushion{i}", z, (w, 0.15, h), 0.075)
+back_part("ChairHeadrest", 0.8, (0.44, 0.15, 0.17), 0.075)
+# arms: chrome hoops with padded leather rests
+for sx in (-1, 1):
+    x = CH.x + sx * 0.33
+    curve_string(f"ChairArmChrome{sx}", [Vector((x, CH.y + 0.12, 0.46)), Vector((x + sx * 0.03, CH.y + 0.05, 0.68)), Vector((x, CH.y - 0.2, 0.66)),
+                                         Vector((x - sx * 0.01, CH.y - 0.26, 0.5))], M["chrome"], radius=0.012)
+    soft(box(f"ChairArmPad{sx}", (x, CH.y - 0.04, 0.7), (0.09, 0.36, 0.055), blk, bevel=0.025))
 
 # bookshelf behind Peaches
 BS = Vector((3.05, D - 0.22, 0))
@@ -448,11 +505,27 @@ box("PDeskTop", (PD.x, PD.y, 0.76), (1.9, 0.8, 0.05), M["desk2"], coll=FRONT, be
 box("PDeskFront", (PD.x, PD.y - 0.37, 0.4), (1.86, 0.04, 0.68), M["desk2"], coll=FRONT)
 box("PDeskSideL", (PD.x - 0.92, PD.y, 0.38), (0.05, 0.76, 0.74), M["desk2"], coll=FRONT)
 box("PDeskSideR", (PD.x + 0.92, PD.y, 0.38), (0.05, 0.76, 0.74), M["desk2"], coll=FRONT)
-CRT = Vector((PD.x + 0.42, PD.y + 0.05, 0.79))
-box("CRTBody", (CRT.x, CRT.y + 0.12, CRT.z + 0.24), (0.46, 0.42, 0.44), M["crt"], coll=FRONT, bevel=0.03, hotspot="computer")
-box("CRTBezel", (CRT.x, CRT.y - 0.1, CRT.z + 0.26), (0.5, 0.06, 0.46), M["crt"], coll=FRONT, bevel=0.02, hotspot="computer")
-box("CRTScreen", (CRT.x, CRT.y - 0.135, CRT.z + 0.27), (0.38, 0.01, 0.3), M["crtScreen"], coll=FRONT, hotspot="computer")
-box("Keyboard", (CRT.x - 0.05, CRT.y - 0.3, CRT.z + 0.015), (0.46, 0.16, 0.03), M["crt"], coll=FRONT, bevel=0.005, hotspot="computer")
+CRT = Vector((PD.x + 0.42, PD.y + 0.05, 0.79))   # the i-Buzz (name kept: lights refer to CRT)
+IB = CRT
+# aluminium stand: foot plate and the bent arm that holds the screen
+box("iBuzzFoot", (IB.x, IB.y + 0.08, IB.z + 0.005), (0.2, 0.18, 0.01), M["alu"], coll=FRONT, bevel=0.004, hotspot="computer")
+box("iBuzzArm", (IB.x, IB.y + 0.14, IB.z + 0.13), (0.16, 0.012, 0.26), M["alu"], coll=FRONT, rot=(math.radians(-12), 0, 0), hotspot="computer")
+# display: slim body, black glass screen, silver chin with the logo
+DZ = IB.z + 0.36
+box("iBuzzBody", (IB.x, IB.y + 0.1, DZ), (0.6, 0.025, 0.46), M["alu"], coll=FRONT, bevel=0.012, hotspot="computer")
+box("iBuzzGlass", (IB.x, IB.y + 0.086, DZ + 0.045), (0.585, 0.004, 0.355), M["screenGlass"], coll=FRONT, hotspot="computer")
+box("iBuzzScreen", (IB.x, IB.y + 0.0835, DZ + 0.05), (0.55, 0.002, 0.32), M["ibuzzScreen"], coll=FRONT, hotspot="computer")
+text("iBuzzLogo", "I-BUZZ", (IB.x, IB.y + 0.085, DZ - 0.175), 0.05, M["ibuzzOrange"], coll=FRONT, extrude=0.002, hotspot="computer")
+sphere("iBuzzOrange", (IB.x, IB.y + 0.084, DZ - 0.13), 0.013, M["ibuzzOrange"], coll=FRONT)
+box("iBuzzLeaf", (IB.x + 0.006, IB.y + 0.083, DZ - 0.112), (0.012, 0.003, 0.006), M["plant"], coll=FRONT, rot=(0, math.radians(-30), 0))
+# white keyboard with a grid of keys, and a white mouse
+KB = Vector((IB.x - 0.05, IB.y - 0.25, IB.z))
+box("Keyboard", (KB.x, KB.y, KB.z + 0.006), (0.34, 0.12, 0.012), M["alu"], coll=FRONT, bevel=0.004, rot=(math.radians(3), 0, 0), hotspot="computer")
+for r in range(5):
+    for c in range(14):
+        box(f"Key{r}_{c}", (KB.x - 0.152 + c * 0.0234, KB.y - 0.046 + r * 0.023, KB.z + 0.015 + r * 0.0012), (0.019, 0.019, 0.005),
+            M["keycap"], coll=FRONT, bevel=0.002)
+sphere("Mouse", (KB.x + 0.28, KB.y + 0.01, KB.z + 0.012), 0.032, M["keycap"], coll=FRONT, scale=(0.62, 1, 0.42))
 box("PPapers", (PD.x - 0.45, PD.y - 0.1, 0.795), (0.34, 0.26, 0.02), M["paper"], coll=FRONT, rot=(0, 0, 0.2))
 cyl("PMug", (PD.x - 0.1, PD.y - 0.15, 0.84), 0.045, 0.1, M["white"], coll=FRONT)
 
@@ -532,7 +605,8 @@ light("N_Lamp", "POINT", (L.x, L.y - 0.05, L.z + 0.33), 55, (1.0, 0.62, 0.32), L
 light("N_LampFill", "POINT", (L.x + 0.5, L.y - 0.3, L.z + 0.6), 12, (1.0, 0.6, 0.3), LIGHTS_NIGHT, radius=0.3)
 s = light("N_WindowSpot", "SPOT", ((WX0 + WX1) / 2 + 0.2, D + 2.2, 3.4), 3500, (0.55, 0.65, 1.0), LIGHTS_NIGHT, spot=math.radians(50), radius=0.02)
 aim(s, (0.4, -0.2, 0.0))
-light("N_CRT", "AREA", (CRT.x, CRT.y - 0.4, CRT.z + 0.3), 6, (0.3, 1.0, 0.45), LIGHTS_NIGHT, size=0.35, rot=(math.radians(90), 0, 0))
+screen_glow = light("N_CRT", "AREA", (CRT.x, CRT.y + 0.06, CRT.z + 0.41), 5, (0.45, 0.6, 1.0), LIGHTS_NIGHT, size=0.5, rot=(math.radians(-90), 0, 0))
+screen_glow.visible_glossy = False
 light("N_Ambient", "AREA", (0, 0.5, H - 0.1), 45, (0.6, 0.5, 0.45), LIGHTS_NIGHT, size=4.0)
 light("N_CamFill", "AREA", (0.3, -4.2, 1.4), 18, (1.0, 0.7, 0.45), LIGHTS_NIGHT, size=1.5, rot=(math.radians(90), 0, 0))
 light("N_HallSpill", "AREA", (DR_X, D - 0.3, 1.6), 6, (1.0, 0.75, 0.45), LIGHTS_NIGHT, size=0.7, rot=(math.radians(-90), 0, 0))
