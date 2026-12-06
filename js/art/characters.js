@@ -184,7 +184,13 @@ export const CHARACTERS = {
     }
   },
   "enforcer1": {
-    "portraits": {},
+    "portraits": {
+      "amused": "assets/characters/enforcer1/portrait-amused.webp",
+      "angry": "assets/characters/enforcer1/portrait-angry.webp",
+      "neutral": "assets/characters/enforcer1/portrait-neutral.webp",
+      "surprised": "assets/characters/enforcer1/portrait-surprised.webp",
+      "default": "assets/characters/enforcer1/portrait.webp"
+    },
     "stand": {
       "src": "assets/characters/enforcer1/stand.webp",
       "w": 328,
@@ -192,7 +198,12 @@ export const CHARACTERS = {
     }
   },
   "enforcer2": {
-    "portraits": {},
+    "portraits": {
+      "angry": "assets/characters/enforcer2/portrait-angry.webp",
+      "neutral": "assets/characters/enforcer2/portrait-neutral.webp",
+      "surprised": "assets/characters/enforcer2/portrait-surprised.webp",
+      "default": "assets/characters/enforcer2/portrait.webp"
+    },
     "stand": {
       "src": "assets/characters/enforcer2/stand.webp",
       "w": 339,
