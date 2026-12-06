@@ -48,8 +48,8 @@ export const CASE = {
   conversations: CONVERSATIONS,
   cutscenes: CUTSCENES,
   audio: AUDIO,
-  /** The Chapter 3 map. Peaches (the bar) has no painted pin on it yet: it gets a drawn one. */
-  map: 'assets/ui/map-ch3.webp',
+  /** The Chapter 4 map: painted pins for the laundromat and Peaches. */
+  map: 'assets/ui/map-ch4.webp',
 
   locations: [
     { id: 'laundromat', name: "{wayman}'s Laundromat", scene: 'hideout', x: 279, y: 662, blurb: 'The hideout · the back room', open: () => true },
@@ -58,9 +58,9 @@ export const CASE = {
       blurb: 'Waterfront diner · Miller mornings and afternoons', closedText: 'Miller only eats breakfast and lunch here', open: (g, t) => t === 0 || t === 1 },
     { id: 'valentin', name: 'Valentin & Co.', scene: 'valentin', x: 1072, y: 652,
       blurb: 'Jeweler · Rodeo Drive · Celeste', closedText: 'Open afternoons and evenings', open: (g, t) => t === 1 || t === 2 },
-    { id: 'peaches', name: 'Peaches', scene: 'peaches', x: 760, y: 690, pin: '#c0267a', tag: { x: 26, y: -28, w: 190, h: 52, size: 21 },
+    { id: 'peaches', name: 'Peaches', scene: 'peaches', x: 504, y: 811, statusX: 40, statusY: 44,
       blurb: 'Bar on the waterfront · Lorraine', closedText: 'Opens in the evening', open: (g, t) => t === 2 || t === 3 },
-    { id: 'pier', name: 'Pier 9', scene: 'pier', x: 277, y: 799, statusX: 205, statusY: -10,
+    { id: 'pier', name: 'Pier 9', scene: 'pier', x: 277, y: 799, statusX: -262, statusY: 56,
       blurb: 'Silk is waiting · alone', closedText: (g) => (g.flag('met_silk') ? 'Nothing left there but fog.' : g.flag('silk_note') ? 'Midnight, he said. Go at night.' : 'Just a marina. No reason to go.'),
       open: (g, t) => g.flag('silk_note') && !g.flag('met_silk') && t === 3 },
   ],

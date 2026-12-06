@@ -5,11 +5,11 @@ Items marked **(nice to have)** can wait.
 
 ## Art
 
-### 1. Peaches on the map (needed)
-On the Chapter 3 map, the "PEACHES" label I draw sits next to Valentin & Co. Chapter 4 needs both places, so right now Peaches is a pink pin I drew in the middle of the bottom half. If you repaint the map, add a painted **PEACHES** pin and tag anywhere on the waterfront, away from Valentin & Co. Same size as before: 1672×941.
+### 1. Peaches on the map: done
+Your new map with the painted Peaches pin and Wayman's Laundromat is in Chapter 4.
 
 ### 2. The office, tossed (nice to have)
-The office after Mendoza's men took Peaches. Same office render, but with filing cabinets open, papers on the floor, and Peaches' chair on its side. Right now the office looks normal and only the narration says it was tossed.
+The office after Mendoza's men took Peaches. Same office render (see story/reference/Office-Original-day.png and -night.png), but with filing cabinets open, papers on the floor, and Peaches' chair on its side. Right now the office looks normal and only the narration says it was tossed.
 
 ### 3. Cutscene paintings (nice to have), wide 16:9 like the border and rooftop ones
 Right now the opening reuses your rooftop and border paintings.
