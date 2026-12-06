@@ -55,6 +55,10 @@ VOICES = {
     'silk':    'onwK4e9ZLuTAKqWW03F9',   # Daniel: smooth, quiet, polite
     'deacon':  'JBFqnCBsd6RMkjVDRZzb',   # George: deep, slow
     'operator': 'SAz9YHcvj6GT2YYXdXww',  # River: the answering service recording
+    # Chapter 5
+    'diane':   'Xb7hH8MSUJpSbSDYk0k2',   # Alice: clear, warm, no-nonsense (a schoolteacher)
+    'voss':    'pqHfZKP75CvOlQylNhV4',   # Bill: older, smooth (Sunny is not in Chapter 5)
+    'anchor':  'FGY2WhTYpPnrIDTdsKH5',   # Laura: the Channel 12 anchor
 }
 SPEECH = {'stability': 0.45, 'similarity_boost': 0.8, 'style': 0.0, 'use_speaker_boost': True}
 THOUGHT = {'stability': 0.6, 'similarity_boost': 0.8, 'style': 0.0, 'use_speaker_boost': True}   # calmer inner voice

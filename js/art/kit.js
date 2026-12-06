@@ -138,4 +138,6 @@ export const PEOPLE_FIG = {
   miller: { skin: '#9a6a48', suit: '#5b5446', shirt: '#d8d0bc', hair: 'short', hairColor: '#4a3a2c', pants: '#3e392f' },
   ricky: { skin: '#b07a50', suit: '#1e1410', shirt: '#7a1e1e', hair: 'slick', hairColor: '#0e0c0b', pants: '#1a1a22' },
   bartender: { skin: '#c49270', suit: '#2a2a2a', shirt: '#e6e0d2', hair: 'horseshoe', hairColor: '#6a6a6a', pants: '#1a1a1a' },
+  // Chapter 5
+  diane: { skin: '#6b4329', suit: '#7a5a6e', shirt: '#e6dccb', hair: 'bob', hairColor: '#24160f', pants: '#3a3340' },
 };

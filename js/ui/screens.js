@@ -86,7 +86,7 @@ export function showGameOver(g) {
   };
   full(
     h('div', { class: 'title-plate', style: { fontSize: '3.2em' } }, 'Case lost'),
-    h('div', { class: 'title-sub' }, reasons[g.s.endReason] || 'It went bad.'),
+    h('div', { class: 'title-sub' }, fmt((g.case.loseText && g.case.loseText[g.s.endReason]) || reasons[g.s.endReason] || 'It went bad.')),
     h('div', { class: 'title-menu' },
       h('button', { class: 'btn', onclick: () => { clear(); g.s.status = 'playing'; g.retryDay(); } }, `Retry day ${g.s.dayStart ? g.s.dayStart.day : 1}`),
       h('button', { class: 'btn ghost', onclick: () => { g.clearSave(); clear(); g.newGame(g.s.chapter || 1); } }, 'Start over'),

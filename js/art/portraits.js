@@ -18,6 +18,9 @@ const CAST = {
   miller:  { skin: '#9a6a48', hair: 'short', hairColor: '#4a3a2c', outfit: 'suit', suit: '#5b5446', shirt: '#d8d0bc', tie: '#3a2a4a', bg: ['#2a3340', '#07090c'], extras: ['mustache'], mustache: '#4a3a2c' },
   ricky:   { skin: '#b07a50', hair: 'slick', hairColor: '#0e0c0b', outfit: 'leather', suit: '#1e1410', shirt: '#7a1e1e', bg: ['#3a1a14', '#0a0504'], extras: ['chain', 'sweat'] },
   bartender: { skin: '#c49270', hair: 'horseshoe', hairColor: '#6a6a6a', outfit: 'vest', suit: '#2a2a2a', shirt: '#e6e0d2', bg: ['#3a2210', '#0a0604'], extras: ['mustache'], mustache: '#777' },
+  diane:   { skin: '#6b4329', hair: 'bob', hairColor: '#24160f', outfit: 'jacket', suit: '#7a5a6e', shirt: '#e6dccb', bg: ['#3a2a30', '#0b080a'], extras: ['studs'] },
+  voss:    { skin: '#e8c3a0', hair: 'slick', hairColor: '#cfcfcf', outfit: 'suit', suit: '#5a5d63', shirt: '#f2efe8', tie: '#1f2b45', bg: ['#2a2d33', '#07080a'], extras: [] },
+  anchor:  { skin: '#d9a982', hair: 'bob', hairColor: '#6a3a1a', outfit: 'jacket', suit: '#1f3a6a', shirt: '#f2efe8', bg: ['#1a2a44', '#05080d'], extras: ['pearls', 'lips'], lips: '#9e2b3a' },
   narr:    { skin: '#333', hair: 'bald', outfit: 'suit', suit: '#111', shirt: '#111', bg: ['#222', '#000'], extras: [] },
 };
 
