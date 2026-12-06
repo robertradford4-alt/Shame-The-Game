@@ -5,7 +5,9 @@ import { renderedPanel } from '../art/rendered.js';
 import { PEOPLE_FIG as FIG } from '../art/kit.js';
 import { portrait } from '../art/portraits.js';
 import { art } from '../art/sprites.js';
-import { borderArt, rooftopArt } from '../art/case3art.js';
+
+// The user's paintings for this chapter's cutscenes.
+const painting = (name) => `<img src="assets/scenes/case4/${name}.webp" alt="" draggable="false">`;
 import { CUTSCENES as CASE1 } from '../case1/cutscenes.js';
 
 const mendozaPanel = () => (art('mendoza')?.scene ? `<img src="${art('mendoza').scene}" alt="">` : portraitPanel(portrait('mendoza'), '#4a1010', '#000'));
@@ -30,9 +32,9 @@ const BANTER = [
 export const CUTSCENES = {
   opening: () => [
     {
-      art: rooftopArt(),
+      art: painting('getaway'),
       caption: 'Chapter 4 · The Exchange',
-      sounds: { 0: 'car-horn' },
+      sounds: { 0: 'horn-stuck' },
       lines: [
         ['narr', "*{wayman} drives like the road owes him money. The horn hasn't stopped since the cantina.*"],
         ['wayman', "It's stuck! It's been stuck since 1994! I'm not doing it on purpose!"],
@@ -42,7 +44,7 @@ export const CUTSCENES = {
       ],
     },
     {
-      art: borderArt(),
+      art: painting('lime-truck'),
       caption: 'San Ysidro · Dawn',
       lines: [
         ['wayman', 'My cousin Tito drives limes across twice a week. Nobody searches limes.'],
@@ -53,7 +55,7 @@ export const CUTSCENES = {
     {
       art: hideout(),
       caption: "{wayman}'s Laundromat · Monday morning",
-      music: 'waymans-spot',
+      music: 'the-hideout',
       lines: [
         ['wayman', "Welcome to the Castle. Dryers on the front for noise. Satellites on the roof. They can't hear us in here."],
         ['shame', 'Who\'s "they"?'],
@@ -81,7 +83,7 @@ export const CUTSCENES = {
     },
     {
       art: hideout(),
-      music: 'waymans-spot',
+      music: 'the-hideout',
       lines: [
         ['narr', "*He's got {peaches}. And he picked Celeste Valentin's shop. Nothing {mendoza} does is an accident.*"],
         ['angela', "I'm sorry about your girl."],
@@ -118,7 +120,7 @@ export const CUTSCENES = {
     {
       art: renderedPanel('office', 0, { figures: [['peaches', FIG.peaches], ['lorraine', FIG.bartender, { x: 600, y: 830, height: 430 }]] }),
       caption: 'The office · Thursday morning',
-      music: 'angela-theme',
+      music: 'happy-ending',
       lines: [
         ['peaches', 'I bit him, Shame. I BIT him. Tell everybody.', 'happy'],
         ['shame', "I'll put it on the door."],
@@ -127,7 +129,7 @@ export const CUTSCENES = {
       ],
     },
     {
-      art: renderedPanel('office', 0),
+      art: painting('pocket'),
       lines: [
         ['narr', '*My coat is back on the hook. Somebody brought it back. In the pocket: one diamond, old European cut, and a Valentin & Co. card with a lipstick kiss.*'],
         ['narr', '*"For Marcus\'s family. You\'ll know what to do. You always did. A."*'],

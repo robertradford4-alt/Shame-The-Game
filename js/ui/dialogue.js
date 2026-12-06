@@ -73,8 +73,13 @@ async function enter(nodeId) {
   if (node.do) node.do(g);
   if (!cur || g.s.status !== 'playing') return closeDialogue();
   const lines = typeof node.lines === 'function' ? node.lines(g) : node.lines || [];
-  for (const [who, text, mood] of lines) {
+  for (const [i, [who, text, mood]] of lines.entries()) {
     if (!cur) return;
+    // a node can cue sound on a line: sounds = one-shot effects, stings = musical hits, stopMusic = the room's
+    // music cuts out on that line (it comes back when the scene refreshes)
+    if (node.stopMusic === i) music.set('scene', null);
+    if (node.sounds && node.sounds[i]) sfx.play(node.sounds[i]);
+    if (node.stings && node.stings[i]) music.sting(node.stings[i]);
     await showLine(who, text, mood);
   }
   if (!cur) return;

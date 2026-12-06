@@ -421,6 +421,9 @@ export const CONVERSATIONS = {
           ['angela', '*(to Shame, under her breath)* You didn\'t.', 'angry'],
           ['shame', 'I did.'],
         ],
+        // the exchange bed cuts out and the hit lands on Celeste's verdict
+        stopMusic: 5,
+        stings: { 5: 'the-exchange-hit' },
         next: 'lie1',
       },
       lie1: {
@@ -488,6 +491,7 @@ export const CONVERSATIONS = {
           ['mendoza', '*(as they cuff him)* You think this is over, Mr. Shame?', 'angry'],
           ['shame', "I think it's Wednesday. I'll think about Thursday on Thursday."],
         ],
+        sounds: { 5: 'door-swing', 7: 'handcuffs' },
         next: 'gone',
       },
       gone: {

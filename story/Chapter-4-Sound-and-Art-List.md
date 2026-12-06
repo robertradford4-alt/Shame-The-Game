@@ -1,48 +1,14 @@
-# Chapter 4: sound and art still needed
+# Chapter 4: sound and art
 
-Chapter 4 plays from start to finish already. Every room borrows art and sound from Chapters 1 to 3, so all of this is upgrades. Send anything in any format: mp3 or wav for sound, png or jpg for art. I'll convert, trim, loop and place everything.
-Items marked **(nice to have)** can wait.
+Everything on this list is in the game as of December 6, 2026.
 
 ## Art
-
-### 1. Peaches on the map: done
-Your new map with the painted Peaches pin and Wayman's Laundromat is in Chapter 4.
-
-### 2. The office, tossed (nice to have)
-The office after Mendoza's men took Peaches. Same office render (see story/reference/Office-Original-day.png and -night.png), but with filing cabinets open, papers on the floor, and Peaches' chair on its side. Right now the office looks normal and only the narration says it was tossed.
-
-### 3. Cutscene paintings (nice to have), wide 16:9 like the border and rooftop ones
-Right now the opening reuses your rooftop and border paintings.
-- **The getaway:** Wayman's battered car tearing down Avenida Revolución at night, horn blaring, Angela in the back, Shame in front, two headlights behind them.
-- **The lime truck:** dawn at the border, Shame, Angela and Wayman squeezed between crates of limes in the back of a produce truck.
-- **The closing:** a coat pocket with one diamond and a Valentin & Co. business card with a red lipstick kiss on it.
-
-### 4. Mendoza in a chair (nice to have)
-For the exchange, Mendoza sitting in a chair. Right now he stands.
+- **Map:** your Chapter 4 map with the painted Peaches and laundromat pins.
+- **The office, tossed:** day and night paintings, used for the office during Chapter 4. The closing goes back to the tidy office.
+- **Cutscenes:** the getaway (opening), the lime truck (San Ysidro at dawn), and the coat pocket with the diamond and the kissed card (closing).
+- **Mendoza in a chair:** he sits through the exchange.
 
 ## Sound
-
-### Music
-| File | Where it plays | Mood |
-| --- | --- | --- |
-| `the-hideout` | Wayman's Laundromat (the hub) | Low-key and a little paranoid, funky; the dryers are always going |
-| `the-exchange` | The finale at Valentin & Co. | Slow, tense, a ticking clock; ends on a hit when Celeste says "They are real" |
-| `happy-ending` | The closing at the office | Warm, a little sad, jazzy; the case is over and Angela is gone |
-
-Right now: the hideout uses Wayman's music from Chapter 1, the finale uses Mendoza's theme, the closing uses Angela's theme, and the opening car chase uses your "Escape LA."
-
-### Ambience
-| File | Where | What's in it |
-| --- | --- | --- |
-| `laundromat` | Wayman's back room | Dryers thumping through the wall, a TV murmuring, rain outside |
-| `jeweler-night` | Valentin & Co., after hours | A very quiet room, a clock ticking, the street outside |
-
-### Sound effects (short, one-shot)
-| File | When |
-| --- | --- |
-| `horn-stuck` | Wayman's stuck horn in the opening (one long blare instead of three beeps) |
-| `handcuffs` | Miller cuffs Mendoza |
-| `door-swing` | Deacon walks out of the jewelry store |
-| `dryer-door` **(nice to have)** | Opening the out-of-order washer with the sock in it |
-
-Your `door-close-effect` from last time can be the jewelry store door if you don't have a better one.
+- **Music:** `the-hideout` (the laundromat, and the hideout cutscenes), `the-exchange` (the finale; the bed loops, then cuts out and `the-exchange-hit` lands on Celeste's "They are real"), `happy-ending` (the closing).
+- **Ambience:** `laundromat` (the back room), `jeweler-night` (Valentin & Co. after hours).
+- **Effects:** `horn-stuck` (opening), `door-swing` (Deacon walks out), `handcuffs` (Miller cuffs Mendoza), `dryer-door` (opening the washer with the sock).

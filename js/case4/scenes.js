@@ -37,7 +37,7 @@ export const SCENES = {
         do: (g) => g.board() },
       { id: 'rig', ...spot('wayman', 'window', { x: 1135, y: 245, w: 201, h: 146 }), kind: 'use', label: "{wayman}'s rig", do: (g) => g.talk('rig') },
       { id: 'machines', ...spot('wayman', 'machines', { x: 150, y: 492, w: 584, h: 212 }), kind: 'look', label: 'The sock',
-        do: (g) => g.bark(g.flag('swapped')
+        do: (g) => sfx.play('dryer-door') || g.bark(g.flag('swapped')
           ? 'Eleven pieces of paste in a gym sock, in the machine that says OUT OF ORDER. The cheapest sock in America again.'
           : 'Eleven stones in a gym sock, inside the washer marked OUT OF ORDER. The most expensive sock in America. It still smells like {wayman}.') },
       { id: 'case', x: 1230, y: 575, w: 210, h: 60, kind: 'look', label: (g) => (setUp(g) && g.at('Night') && !g.flag('swapped') ? 'Swap the stones' : "{angela}'s makeup case"),
@@ -71,13 +71,13 @@ export const SCENES = {
   office: {
     location: 'office',
     name: 'Shame Investigations',
-    art: (g) => rendered('office', g.s.time),
+    art: (g) => rendered('officeTossed', g.s.time),
     hotspots: [
       { id: 'board', ...spot('office', 'board', { x: 112, y: 172, w: 376, h: 316 }), kind: 'use', label: 'Deduction board', do: (g) => g.board() },
       { id: 'door', ...spot('office', 'door', { x: 520, y: 168, w: 172, h: 352 }), kind: 'go', label: 'Leave the office', do: (g) => g.travel() },
       { id: 'window', ...spot('office', 'window', { x: 712, y: 102, w: 336, h: 376 }), kind: 'look', label: 'Window',
         do: (g) => g.bark("No black sedan today. {mendoza} doesn't need to watch me anymore. He's got the one thing I'd come back for.") },
-      { id: 'chair', ...spot('office', 'peaches', { x: 1110, y: 300, w: 170, h: 290 }), kind: 'look', label: "{peaches}' chair",
+      { id: 'chair', ...spot('officeTossed', 'chair', { x: 1100, y: 530, w: 410, h: 240 }), kind: 'look', label: "{peaches}' chair",
         do: (g) => g.bark("Her chair's on its side. She never lets anybody touch that chair. The radiator has a dent shaped like a man's head, and a little blood. Not hers. Good girl.") },
       { id: 'desk', ...spot('office', 'computer', { x: 1295, y: 445, w: 220, h: 200 }), kind: 'look', label: "{peaches}' desk",
         do: (g) => {
@@ -163,12 +163,12 @@ export const SCENES = {
     art: () => rendered('valentin', 3, { variant: 'night', figures: [
       ['celeste', FIG.celeste],
       ['deacon', FIG.thug, { x: 420, y: 770, height: 370 }],
-      ['mendoza', FIG.thug, { x: 540, y: 830, height: 360 }],
+      ['mendozaSeated', FIG.thug, { x: 575, y: 840, height: 280 }],
       ['silk', FIG.thug, { x: 1440, y: 650, height: 320 }],
       ['angela', FIG.angela, { x: 1340, y: 840, height: 360 }],
     ] }),
     hotspots: [
-      { id: 'mendoza', x: 470, y: 470, w: 150, h: 370, kind: 'talk', label: '{mendoza}', do: (g) => g.talk('mendoza') },
+      { id: 'mendoza', x: 480, y: 560, w: 190, h: 280, kind: 'talk', label: '{mendoza}', do: (g) => g.talk('mendoza') },
       { id: 'deacon', x: 350, y: 400, w: 110, h: 370, kind: 'look', label: 'Deacon', do: (g) => g.bark("Deacon, at {mendoza}'s shoulder. He hasn't blinked. I'm starting to think he can't.") },
       { id: 'silk', x: 1420, y: 330, w: 120, h: 320, kind: 'look', label: 'Silk', do: (g) => g.bark('Silk, by the door, looking at the floor. Waiting for the moment. So am I.') },
       { id: 'celeste', ...spot('valentin', 'celeste', { x: 740, y: 250, w: 125, h: 300 }), kind: 'look', label: 'Celeste Valentin', do: (g) => g.bark('Celeste, loupe in her eye. She has been staring at the last stone a long time.') },

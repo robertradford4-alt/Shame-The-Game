@@ -273,6 +273,13 @@ export const CHARACTERS = {
         "h": 709
       }
     ],
+    "poses": {
+      "seated": {
+        "src": "assets/characters/mendoza/seated.webp",
+        "w": 603,
+        "h": 900
+      }
+    },
     "scene": "assets/characters/mendoza/scene.webp",
     "stand": {
       "src": "assets/characters/mendoza/stand.webp",
