@@ -503,26 +503,6 @@ export const CONVERSATIONS = {
     },
   },
 
-  // ---------------------------------------------------------------- The stone comes out of the yogurt (after setting it up)
-  stone: {
-    who: 'peaches',
-    start: 'go',
-    nodes: {
-      go: {
-        lines: [
-          ['shame', '*The fridge. The strawberry yogurt. Two fingers, and out comes four carats of trouble.*'],
-          ['peaches', 'That was in my YOGURT?', 'surprised'],
-          ['shame', 'Nobody touches your yogurt.'],
-          ['peaches', "...That's actually really smart.", 'happy'],
-          ['peaches', 'I hate it. You owe me two yogurts now.', 'angry'],
-        ],
-        sounds: { 0: 'dryer-door' },
-        do: (g) => g.set('stone'),
-        end: true,
-      },
-    },
-  },
-
   // ---------------------------------------------------------------- Mendoza in the dugout, under the lights (finale)
   mendoza: {
     who: 'mendoza',

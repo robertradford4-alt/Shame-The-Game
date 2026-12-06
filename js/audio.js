@@ -106,6 +106,9 @@ function sync() {
   crossfade('ambience', ambienceWanted ? `assets/audio/ambience/${ambienceWanted}.ogg` : null);
 }
 
+/** @type {Set<AudioBufferSourceNode>} */
+const stingsPlaying = new Set();
+
 export const music = {
   /** Raise or drop a music layer. track is a file name in assets/audio/music without .ogg; null drops the layer. */
   set(layer, track) {
@@ -134,6 +137,11 @@ export const music = {
       layers: Object.fromEntries(PRIORITY.filter((k) => layers[k]).map((k) => [k, layers[k]])),
     };
   },
+  /** Stop every sting still playing (a long build cut off by its hit). */
+  stopStings() {
+    for (const s of stingsPlaying) { try { s.stop(); } catch { /* already ended */ } }
+    stingsPlaying.clear();
+  },
   /** A one-shot musical sting; the music dips underneath it. */
   async sting(name) {
     if (!ctx || ctx.state !== 'running' || vol.muted) return;
@@ -142,6 +150,8 @@ export const music = {
     const src = ctx.createBufferSource();
     src.buffer = buf;
     src.connect(bus.sfx);
+    stingsPlaying.add(src);
+    src.onended = () => stingsPlaying.delete(src);
     const t = ctx.currentTime;
     bus.duck.gain.cancelScheduledValues(t);
     bus.duck.gain.setTargetAtTime(0.35, t, 0.08);

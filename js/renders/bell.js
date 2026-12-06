@@ -1,13 +1,15 @@
-// The Bell house (Chapter 5). Drawn stand-in (assets/scenes/bell/*.svg) until the painted scene arrives.
+// The Bell house (Chapter 5): the user's paintings, afternoon and evening.
 export default {
-  layers: { day: { back: 'assets/scenes/bell/day.svg' }, night: { back: 'assets/scenes/bell/night.svg' } },
+  layers: { day: { back: 'assets/scenes/bell/day.webp' }, night: { back: 'assets/scenes/bell/night.webp' } },
   hotspots: {
-    diane: { x: 890, y: 400, w: 190, h: 430 },
-    photo: { x: 1150, y: 170, w: 200, h: 150 },
-    legos: { x: 560, y: 740, w: 360, h: 140 },
-    tests: { x: 1140, y: 620, w: 240, h: 70 },
-    window: { x: 110, y: 160, w: 350, h: 350 },
-    door: { x: 470, y: 180, w: 160, h: 460 },
+    diane: { x: 1070, y: 300, w: 190, h: 520 },
+    photo: { x: 72, y: 69, w: 275, h: 216 },
+    legos: { x: 632, y: 766, w: 160, h: 100 },
+    tests: { x: 67, y: 727, w: 510, h: 140 },
+    window: { x: 555, y: 57, w: 400, h: 364 },
+    glove: { x: 955, y: 225, w: 110, h: 190 },
+    couch: { x: 0, y: 330, w: 420, h: 360 },
+    door: { x: 1340, y: 65, w: 248, h: 466 },
   },
-  marks: { diane: { x: 985, y: 830, height: 420 } },
+  marks: { diane: { x: 1165, y: 830, height: 540 } },
 };

@@ -27,6 +27,8 @@ export function playCutscene(g, id, then = () => {}) {
   function showPanel() {
     const panel = panels[p];
     if (panel.music !== undefined) music.set('cutscene', panel.music);   // a panel can switch the theme
+    if (panel.silence) { music.set('cutscene', null); music.set('scene', null); }   // the room's music drops out (back on the next scene refresh)
+    if (panel.stopStings) music.stopStings();   // e.g. a build cut off by its hit
     art.innerHTML = '';
     art.append(h('div', { html: panel.art }));
     caption.style.display = panel.caption ? '' : 'none';
@@ -47,6 +49,7 @@ export function playCutscene(g, id, then = () => {}) {
     }
     const [who, text] = panel.lines[l];
     if (panel.sounds && panel.sounds[l]) sfx.play(panel.sounds[l]);
+    if (panel.stings && panel.stings[l]) music.sting(panel.stings[l]);
     voice.say(who, text);
     const person = g.case.people[who];
     line.innerHTML = (who === 'narr' || !person ? '' : `<b>${fmt(person.name)}</b>`) + rich(text);

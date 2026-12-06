@@ -12,6 +12,7 @@ export const CAST = {
   // Chapter 3: Mendoza's enforcers get names, and the bartender is Lorraine
   silk: 'enforcer1',
   deacon: 'enforcer2',
+  deaconTee: 'enforcer2',   // Chapter 5: the Peaches T-shirt
   lorraine: 'bartender',
   // Chapter 4: Mendoza in his chair at the exchange
   mendozaSeated: 'mendoza',
@@ -27,6 +28,7 @@ const PLACE = {
   // Chapter 2: Miller sits in the booth across the table (the table in front hides his legs).
   miller: { pose: 'seated', scale: 1, dx: 0, dy: 0 },
   mendozaSeated: { pose: 'seated', scale: 1, dx: 0, dy: 0 },
+  deaconTee: { pose: 'peaches', scale: 1, dx: 0, dy: 0 },
   // Lorraine's art is full-body now; she stands on her mark behind the bar and the bar hides her legs.
 };
 

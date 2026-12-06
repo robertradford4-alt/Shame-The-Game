@@ -16,8 +16,8 @@ const rickyHere = (g) => g.s.status === 'playing';
 const visitDue = (g) => !g.flag('visited') && g.s.time >= 2 && (g.s.day >= 3 || (g.s.day === 2 && g.has('C_lab') && g.flag('met_diane')));
 
 export const FIELD_MARKS = {
-  mendoza: { x: 590, y: 760, height: 330 },
-  ricky: { x: 790, y: 800, height: 320 },
+  mendoza: { x: 250, y: 705, height: 300 },
+  ricky: { x: 470, y: 735, height: 300 },
 };
 
 function firstVisit(g, key, text) {
@@ -48,9 +48,9 @@ export const SCENES = {
         do: (g) => g.bark("My coat came back. The card's still in the pocket: Valentin & Co., a lipstick kiss. \"For Marcus's family.\"") },
       { id: 'fridge', x: 0, y: 320, w: 200, h: 270, kind: 'look', label: (g) => (setUp(g) && !g.flag('stone') ? 'Take the stone out of the fridge' : 'The little fridge'),
         do: (g) => {
-          if (setUp(g) && !g.flag('stone')) return g.talk('stone');
+          if (setUp(g) && !g.flag('stone')) return g.cutscene('stone', () => { g.set('stone'); g.refreshScene(); });
           if (g.flag('stone')) return g.bark('One strawberry yogurt, with a hole in it. {peaches} put a padlock on the door anyway.');
-          sfx.play('dryer-door');
+          sfx.play('fridge-door');
           g.bark('One strawberry yogurt. One diamond, old European cut, four carats. One promise to a woman I\'ll probably never see again.');
         } },
       { id: 'photo', ...spot('office', 'photo', { x: 772, y: 580, w: 140, h: 105 }), kind: 'look', label: 'Photo',
@@ -96,8 +96,12 @@ export const SCENES = {
         do: (g) => g.bark('A Lego castle with a moat. Load-bearing, she said. I believe her.') },
       { id: 'tests', ...spot('bell', 'tests', { x: 1150, y: 640, w: 220, h: 90 }), kind: 'look', label: 'Spelling tests',
         do: (g) => g.bark('Fourth-grade spelling tests. Somebody spelled "diamond" with two m\'s. Somebody got a gold star anyway.') },
-      { id: 'window', ...spot('bell', 'window', { x: 120, y: 170, w: 330, h: 330 }), kind: 'look', label: 'Front window',
-        do: (g) => g.bark('A bike on its side by the porch steps. A boy\'s glove on the railing. A quiet street where nothing happens. I\'d like to keep it that way.') },
+      { id: 'window', ...spot('bell', 'window', { x: 555, y: 57, w: 400, h: 364 }), kind: 'look', label: 'Front window',
+        do: (g) => g.bark('A bike on its side by the porch steps. A quiet street where nothing happens. I\'d like to keep it that way.') },
+      { id: 'glove', ...spot('bell', 'glove', { x: 955, y: 225, w: 110, h: 190 }), kind: 'look', label: 'Glove on the railing',
+        do: (g) => g.bark('A boy\'s glove on the porch railing, broken in just right. His dad taught him that.') },
+      { id: 'couch', ...spot('bell', 'couch', { x: 0, y: 330, w: 420, h: 360 }), kind: 'look', label: 'Couch',
+        do: (g) => g.bark('A crocheted blanket on the couch. Somebody\'s grandmother made it. Somebody\'s grandmother makes everything in a house like this.') },
       { id: 'door', ...spot('bell', 'door', { x: 470, y: 180, w: 160, h: 450 }), kind: 'go', label: 'Leave', do: (g) => g.travel() },
     ],
     onEnter: (g) => firstVisit(g, 'bell', 'A small house in the flats south of Wilshire. A tidy lawn. A bike by the steps. Two kids live here, and a woman who answers the door with a red pen.'),
@@ -125,7 +129,7 @@ export const SCENES = {
     name: 'Peaches · Waterfront',
     art: (g) => rendered('peaches', 3, { figures: [
       ['lorraine', FIG.bartender, RENDERS.peaches.marks.bartender],
-      ['deacon', FIG.thug, { x: 330, y: 700, height: 390 }],
+      ['deaconTee', FIG.thug, { x: 330, y: 700, height: 390 }],
       rickyHere(g) && ['ricky', FIG.ricky],
     ] }),
     hotspots: [
@@ -169,10 +173,14 @@ export const SCENES = {
       ['ricky', FIG.ricky, FIELD_MARKS.ricky],
     ] }),
     hotspots: [
-      { id: 'mendoza', x: 500, y: 420, w: 180, h: 340, kind: 'talk', label: '{mendoza}', if: (g) => g.flag('lights'), do: (g) => g.talk('mendoza') },
-      { id: 'ricky', x: 720, y: 480, w: 150, h: 320, kind: 'look', label: 'Ricky', do: (g) => g.bark('Ricky, looking at the grass. He learned that from Silk.') },
-      { id: 'towers', ...spot('field', 'towers', { x: 1000, y: 40, w: 520, h: 330 }), kind: 'look', label: 'Light towers',
+      { id: 'mendoza', x: 180, y: 400, w: 150, h: 310, kind: 'talk', label: '{mendoza}', if: (g) => g.flag('lights'), do: (g) => g.talk('mendoza') },
+      { id: 'ricky', x: 400, y: 430, w: 150, h: 310, kind: 'look', label: 'Ricky', do: (g) => g.bark('Ricky, looking at the grass. He learned that from Silk.') },
+      { id: 'towers', ...spot('field', 'towers', { x: 1355, y: 0, w: 175, h: 640 }), kind: 'look', label: 'Light tower',
         do: (g) => g.bark("Marcus Bell's bulbs. Lit up like a ballgame. He'd have liked that.") },
+      { id: 'locker', ...spot('field', 'locker', { x: 91, y: 392, w: 81, h: 282 }), kind: 'look', label: 'Locker: M. BELL',
+        do: (g) => g.bark('His name, stenciled on the door. Coach M. Bell. The door is hanging open now.') },
+      { id: 'sign', ...spot('field', 'sign', { x: 730, y: 535, w: 270, h: 90 }), kind: 'look', label: 'Backstop sign',
+        do: (g) => g.bark('Roxbury Little League. Six years of his own money. Tonight it finally paid out.') },
       { id: 'bleachers', ...spot('field', 'bleachers', { x: 1100, y: 470, w: 480, h: 230 }), kind: 'look', label: 'Bleachers',
         do: (g) => g.bark("Miller's people are up there somewhere. I hope. I really hope.") },
     ],
