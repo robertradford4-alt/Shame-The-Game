@@ -48,7 +48,11 @@ function values(lit) {
 const lines = new Map();      // id -> entry
 let order = 0;
 
+// Speakers who only write (Chapter 6: El Mudo's slate) are never recorded.
+const SILENT = new Set(['mudo']);
+
 function add(who, raw, context, file) {
+  if (SILENT.has(who)) return;
   if (typeof raw !== 'string' || /^[A-Za-z0-9_]+$/.test(raw.trim())) return;   // bare words like C1 or pruitt are ids; "No." is speech
   if (!spokenText(raw)) return;
   const id = voiceId(who, raw);

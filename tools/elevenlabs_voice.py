@@ -59,6 +59,11 @@ VOICES = {
     'diane':   'Xb7hH8MSUJpSbSDYk0k2',   # Alice: clear, warm, no-nonsense (a schoolteacher)
     'voss':    'pqHfZKP75CvOlQylNhV4',   # Bill: older, smooth (Sunny is not in Chapter 5)
     'anchor':  'FGY2WhTYpPnrIDTdsKH5',   # Laura: the Channel 12 anchor
+    # Chapter 6 (Cartagena)
+    'ortega':  'zcAOhNBS3c14rBihAFp1',   # Giovanni: warm, accented, a smile in every line
+    'ines':    'pFZP5JQG7iQjIQuC4Bku',   # Lily: older, quick, sharp, warm underneath
+    'tomas':   '2EiwWnXFnvU5JabPnv8n',   # Clyde: a ruined rasp (Tomás has only a few lines)
+    'fisherman': 'N2lVS1w4EtoT3dr4eOWO', # Callum: one line on the docks (Pruitt is not in Chapter 6)
 }
 SPEECH = {'stability': 0.45, 'similarity_boost': 0.8, 'style': 0.0, 'use_speaker_boost': True}
 THOUGHT = {'stability': 0.6, 'similarity_boost': 0.8, 'style': 0.0, 'use_speaker_boost': True}   # calmer inner voice

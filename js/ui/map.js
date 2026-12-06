@@ -73,5 +73,5 @@ export function openMap(g) {
     h('span', { style: { flex: '1' } }, note),
     h('button', { class: 'btn ghost', onclick: () => { closeModal(); g.endDay(); } }, 'Call it a night'),
   );
-  openModal(panel({ title: fmt(CONFIG.city), sub: `Day ${g.s.day} · ${g.timeName()}`, cls: 'map', body: h('div', { class: 'panel-body' }, wrap), foot }));
+  openModal(panel({ title: fmt(g.case.city || CONFIG.city), sub: `Day ${g.s.day} · ${g.timeName()}`, cls: 'map', body: h('div', { class: 'panel-body' }, wrap), foot }));
 }

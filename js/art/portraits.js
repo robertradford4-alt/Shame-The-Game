@@ -21,6 +21,11 @@ const CAST = {
   diane:   { skin: '#6b4329', hair: 'bob', hairColor: '#24160f', outfit: 'jacket', suit: '#7a5a6e', shirt: '#e6dccb', bg: ['#3a2a30', '#0b080a'], extras: ['studs'] },
   voss:    { skin: '#e8c3a0', hair: 'slick', hairColor: '#cfcfcf', outfit: 'suit', suit: '#5a5d63', shirt: '#f2efe8', tie: '#1f2b45', bg: ['#2a2d33', '#07080a'], extras: [] },
   anchor:  { skin: '#d9a982', hair: 'bob', hairColor: '#6a3a1a', outfit: 'jacket', suit: '#1f3a6a', shirt: '#f2efe8', bg: ['#1a2a44', '#05080d'], extras: ['pearls', 'lips'], lips: '#9e2b3a' },
+  // Chapter 6 (Cartagena)
+  ortega:  { skin: '#b07a50', hair: 'cap', hairColor: '#cfc6a6', outfit: 'uniform', suit: '#d6cfb2', shirt: '#efe8d4', bg: ['#4a3a1a', '#0c0904'], extras: ['mustache', 'badge'], mustache: '#1a120c' },
+  ines:    { skin: '#8a5a36', hair: 'bob', hairColor: '#c8c8c8', outfit: 'dress', suit: '#2e6a8a', shirt: '#f4f0e4', bg: ['#2a4a3a', '#06100c'], extras: ['studs'] },
+  mudo:    { skin: '#7a4a2a', hair: 'beanie', hairColor: '#3a4a5a', outfit: 'vest', suit: '#5a6a5a', shirt: '#d8d0bc', bg: ['#1a3a4a', '#050c10'], extras: ['goatee'] },
+  tomas:   { skin: '#7a4a2a', hair: 'beanie', hairColor: '#3a4a5a', outfit: 'vest', suit: '#5a6a5a', shirt: '#d8d0bc', bg: ['#4a2a1a', '#100604'], extras: ['goatee'] },
   narr:    { skin: '#333', hair: 'bald', outfit: 'suit', suit: '#111', shirt: '#111', bg: ['#222', '#000'], extras: [] },
 };
 

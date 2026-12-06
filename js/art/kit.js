@@ -140,4 +140,8 @@ export const PEOPLE_FIG = {
   bartender: { skin: '#c49270', suit: '#2a2a2a', shirt: '#e6e0d2', hair: 'horseshoe', hairColor: '#6a6a6a', pants: '#1a1a1a' },
   // Chapter 5
   diane: { skin: '#6b4329', suit: '#7a5a6e', shirt: '#e6dccb', hair: 'bob', hairColor: '#24160f', pants: '#3a3340' },
+  // Chapter 6 (Cartagena)
+  ortega: { skin: '#b07a50', suit: '#d6cfb2', shirt: '#efe8d4', hair: 'slick', hairColor: '#1a120c', pants: '#bdb495', accent: '#1f2b45' },
+  ines: { skin: '#8a5a36', suit: '#2e6a8a', shirt: '#f4f0e4', hair: 'bob', hairColor: '#c8c8c8', pants: '#2e6a8a' },
+  mudo: { skin: '#7a4a2a', suit: '#5a6a5a', shirt: '#d8d0bc', hair: 'beanie', hairColor: '#3a4a5a', pants: '#3a3a44' },
 };

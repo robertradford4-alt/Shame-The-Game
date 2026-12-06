@@ -16,7 +16,7 @@ export const CASE = {
     "{mendoza} made bail on one piece of glass. The real twelfth Marisol stone is in the office fridge, in {peaches}' yogurt. Get it into Miller's evidence room before Thursday's 9 AM hearing, get Marcus Bell's family what {angela} meant them to have, and catch {mendoza} holding it.",
   firstBark: "Four carats in a yogurt cup and three days to the hearing. *(The board is on the wall. {peaches}' computer is hers again.)*",
   computerIntro: "PEACHES-NET v2.2 (now with a lock on the fridge)\n\n{peaches}: Every search takes a while. Don't hover.",
-  nextText: "Mendoza is held without bail, Diane Bell has the reward, and a postcard from Cartagena is on your desk. Chapter 6 is coming.",
+  nextText: "Mendoza is held without bail, Diane Bell has the reward, and a postcard from Cartagena is on your desk.",
   /** Losses this chapter adds to the game-over screen. */
   loseText: {
     deadline: 'Thursday, 9:14 AM. The court agreed: a fairy tale. {mendoza} walked.',

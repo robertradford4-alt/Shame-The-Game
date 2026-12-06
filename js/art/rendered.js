@@ -18,6 +18,12 @@ import CANTINA from '../renders/cantina.js';
 import OFFICE_TOSSED from '../renders/office-tossed.js';
 import BELL from '../renders/bell.js';
 import FIELD from '../renders/field.js';
+import HOTEL from '../renders/hotel.js';
+import CASA from '../renders/casa.js';
+import PLAZA from '../renders/plaza.js';
+import DOCKS from '../renders/docks.js';
+import POLICE from '../renders/police.js';
+import WALLS from '../renders/walls.js';
 import CU_SCUFFS from '../renders/cu_scuffs.js';
 import CU_BAG from '../renders/cu_bag.js';
 import CU_LOG from '../renders/cu_log.js';
@@ -37,6 +43,7 @@ export const RENDERS = {
   alley: ALLEY, mirage: MIRAGE, pier: PIER, cantina: CANTINA,   // Chapter 3
   officeTossed: OFFICE_TOSSED,   // Chapter 4
   bell: BELL, field: FIELD,   // Chapter 5
+  hotel: HOTEL, casa: CASA, plaza: PLAZA, docks: DOCKS, police: POLICE, walls: WALLS,   // Chapter 6 (Cartagena)
   // close-ups (blender/build_closeups.py)
   cu_scuffs: CU_SCUFFS, cu_bag: CU_BAG, cu_log: CU_LOG, cu_glass: CU_GLASS, cu_envelope: CU_ENVELOPE,
   cu_rent: CU_RENT, cu_photo: CU_PHOTO, cu_mirror: CU_MIRROR,

@@ -16,6 +16,8 @@ export const CAST = {
   lorraine: 'bartender',
   // Chapter 4: Mendoza in his chair at the exchange
   mendozaSeated: 'mendoza',
+  // Chapter 6: El Mudo speaks in the finale as Tomás (same art)
+  tomas: 'mudo',
 };
 
 /**

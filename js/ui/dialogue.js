@@ -114,6 +114,9 @@ function moodFor(g, conv, who, authored, consume = false) {
   return undefined;
 }
 
+/** Speakers who write instead of talking (Chapter 6: El Mudo's slate). Their lines are never voiced. */
+const SLATE = new Set(['mudo']);
+
 function showLine(who, text, authored) {
   return new Promise((resolve) => {
     if (!cur) return resolve(undefined);
@@ -137,8 +140,8 @@ function showLine(who, text, authored) {
     $('.dlg-choices').innerHTML = '';
     $('.dlg-more').textContent = '';
     const textEl = $('.dlg-text');
-    textEl.className = 'dlg-text' + (isShame ? ' shame' : '');
-    voice.say(who, text);
+    textEl.className = 'dlg-text' + (isShame ? ' shame' : '') + (SLATE.has(who) ? ' slate' : '');
+    if (SLATE.has(who)) voice.stop(); else voice.say(who, text);
     const full = rich(text);
     const plain = fmt(text).replace(/\*/g, '');
     g.log(who, plain);
