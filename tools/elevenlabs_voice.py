@@ -16,6 +16,7 @@ Uses only the Python standard library for the API calls; the conversion step nee
 """
 import csv
 import json
+import re
 import os
 import subprocess
 import sys
@@ -65,7 +66,33 @@ def load_lines():
     return rows
 
 
+ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+TENS = {2: 'twenty', 3: 'thirty', 4: 'forty', 5: 'fifty'}
+
+
+def say_clock(m):
+    """'9:05 PM' -> 'nine oh five P.M.' (the voices stumble over digits with colons, worst at the start of a line)."""
+    hh, mm, ampm = int(m.group(1)), int(m.group(2)), m.group(3)
+    words = ONES[hh] if hh < 20 else 'twenty ' + ONES[hh - 20]
+    if mm == 0:
+        words += " o'clock" if not ampm else ''
+    elif mm < 10:
+        words += ' oh ' + ONES[mm]
+    elif mm < 20:
+        words += ' ' + ONES[mm]
+    else:
+        words += ' ' + TENS[mm // 10] + ('-' + ONES[mm % 10] if mm % 10 else '')
+    if ampm:
+        words += ' ' + ('P.M.' if ampm.upper().startswith('P') else 'A.M.')
+    return words
+
+
+def speakable(text):
+    return re.sub(r'\b(\d{1,2}):(\d{2})(?:\s*([AaPp]\.?[Mm]\.?))?', say_clock, text)
+
+
 def tts(key, voice_id, text, settings, dst):
+    text = speakable(text)
     body = json.dumps({'text': text, 'model_id': MODEL, 'voice_settings': settings}).encode()
     url = f'https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128'
     for attempt in range(5):
