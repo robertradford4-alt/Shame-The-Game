@@ -51,8 +51,8 @@ export const CHARACTERS = {
     },
     "stand": {
       "src": "assets/characters/angela/stand.webp",
-      "w": 184,
-      "h": 520
+      "w": 191,
+      "h": 539
     }
   },
   "bartender": {
@@ -69,8 +69,8 @@ export const CHARACTERS = {
     },
     "stand": {
       "src": "assets/characters/bartender/stand.webp",
-      "w": 680,
-      "h": 698
+      "w": 389,
+      "h": 1117
     }
   },
   "celeste": {
@@ -206,8 +206,8 @@ export const CHARACTERS = {
     },
     "stand": {
       "src": "assets/characters/enforcer2/stand.webp",
-      "w": 339,
-      "h": 863
+      "w": 446,
+      "h": 1239
     }
   },
   "mendoza": {
@@ -420,8 +420,8 @@ export const CHARACTERS = {
     ],
     "stand": {
       "src": "assets/characters/peaches/stand.webp",
-      "w": 193,
-      "h": 533
+      "w": 201,
+      "h": 534
     }
   },
   "pruitt": {
@@ -521,8 +521,8 @@ export const CHARACTERS = {
     ],
     "stand": {
       "src": "assets/characters/shame/stand.webp",
-      "w": 201,
-      "h": 523
+      "w": 208,
+      "h": 538
     }
   },
   "sunny": {
