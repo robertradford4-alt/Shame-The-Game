@@ -50,6 +50,6 @@ export function openComputer(g) {
   screen.textContent = fmt(g.case.computerIntro);
   drawList();
   const body = h('div', { class: 'panel-body' }, list, screen);
-  openModal(panel({ title: fmt("{peaches}'s computer"), sub: 'Records · phones · plates', cls: 'computer', body }));
+  openModal(panel({ title: fmt(g.case.computerTitle || "{peaches}'s computer"), sub: 'Records · phones · plates', cls: 'computer', body }));
   void closeModal;
 }

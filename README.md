@@ -1,4 +1,4 @@
-# Shame: Beverly Hills Heat — Chapters 1 to 3
+# Shame: Beverly Hills Heat — Chapters 1 to 4
 
 Web game and PC game.
 
@@ -7,6 +7,7 @@ A first-person, Nancy Drew–style detective game. It runs in any modern browser
 - **Chapter 1 (Case 1), "The Rodeo Drive Sighting."** The vertical slice from the design doc.
 - **Chapter 2, "The Restaurant Visit."** Two weeks later. Detective Miller, a tossed Malibu beach house, a missing Wayman, a photo of Angela in Tijuana, and Ricky at a waterfront bar called Peaches.
 - **Chapter 3, "Cantina El Faro."** The same night. Mendoza's men Silk and Deacon give Shame until Sunday to return "all twelve pieces." Four days, a deadline on the HUD, Wayman's boat at Pier 9, Club Mirage's back door, and a drive to Tijuana to find Angela.
+- **Chapter 4, "The Exchange."** Back in Los Angeles, hiding at Wayman's Laundromat. Mendoza has Peaches and wants all twelve stones at Valentin & Co. by Wednesday midnight. Wayman runs the hints and the computer, the wall of string is the board, Silk meets Shame alone at Pier 9, and the finale swaps Angela's paste for the real stones so Miller can arrest Mendoza.
 
 The title screen lists every chapter. Finishing a chapter offers the next one. There is one save slot; starting a chapter replaces it (the game asks first).
 
@@ -39,6 +40,7 @@ Progress saves automatically in the browser.
 | `js/case1/` | Everything specific to Case 1: clues, scenes and hotspots, dialogue, close-ups, cutscenes, deductions, theory, hints |
 | `js/case2/` | Chapter 2, same shape. It starts at the Pelican Grill with $1,540 and no rent due, and ends when Ricky talks |
 | `js/case3/` | Chapter 3. Starts at Peaches the night Chapter 2 ends, with $1,500 and a Sunday deadline; ends at Cantina El Faro |
+| `js/case4/` | Chapter 4. Starts at Wayman's Laundromat (the `home` scene: each morning starts there) with a Wednesday deadline; ends at Valentin & Co. after hours |
 | `js/cases.js` | The list of chapters. Add a chapter folder and list it here |
 | `js/ui/` | The engine: scene view with parallax, dialogue, case file, board, computer, map, theory, cutscenes |
 | `js/art/` | Placeholder art (SVG). Each scene is split into back / mid / front layers so Blender renders can replace them one-for-one |
@@ -150,10 +152,11 @@ To make a temporary voice track with ElevenLabs instead, `tools/elevenlabs_voice
 ## What's placeholder
 
 - **Art.** Every location is rendered and Case 1's cast is painted. The map and the title screen are still placeholders.
-- **Voice.** Chapters 1 to 3 are fully voiced with ElevenLabs, including the remarks Shame makes on arriving somewhere.
+- **Voice.** Chapters 1 to 4 are fully voiced with ElevenLabs, including the remarks Shame makes on arriving somewhere.
 - **Chapter 2 cast.** Miller (seated in the booth), Ricky, the bartender and Mendoza's two enforcers have painted art and expressions. Peaches has its own piano and crowd sound; the Pelican Grill still borrows Case 1 music and ambience (see `js/case2/audio.js`).
 - **Story.** `story/Chapter-2-3-Script.md` is the Chapter 2 script as it plays, plus the Chapter 3 script ("Cantina El Faro"). Chapter 3 is built from it; its meeting at the cantina is Sunday night, the same day as Mendoza's deadline.
 - **Chapter 3 sound and cast.** Silk and Deacon have painted faces (Silk's show only if he gets a conversation; his lines are all in cutscenes). Lorraine reuses the bartender's art. Club Mirage, Pier 9, the cantina, the drive south and the closing have their own music; the alley, the club's back door, Pier 9, the cantina and the Pelican Grill have their own room sound. One-shot effects live in `assets/audio/sfx/` and fire from cutscene panels (`sounds: { line: 'name' }`) or hotspots (`sfx.play('name')`). The border and rooftop panels are painted, and Chapter 3 has its own map (`map` in `js/case3/case.js`).
+- **Chapter 4 art and sound.** Everything is reused: Wayman's Laundromat (Chapter 1 render) is the hideout, Valentin & Co.'s night render is the exchange, and every room borrows music and room sound. What would upgrade it is in `story/Chapter-4-Sound-and-Art-List.md`. Peaches (the bar) has a drawn pin on the Chapter 3 map.
 - **Peaches' computer** runs searches but has no minigame yet.
 
 ## Tech notes vs. the design doc

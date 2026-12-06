@@ -3,6 +3,7 @@
 import { CASE as CASE1 } from './case1/case.js';
 import { CASE as CASE2 } from './case2/case.js';
 import { CASE as CASE3 } from './case3/case.js';
+import { CASE as CASE4 } from './case4/case.js';
 
 /** @type {Record<number, any>} */
-export const CASES = { 1: CASE1, 2: CASE2, 3: CASE3 };
+export const CASES = { 1: CASE1, 2: CASE2, 3: CASE3, 4: CASE4 };

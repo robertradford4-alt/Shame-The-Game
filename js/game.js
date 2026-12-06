@@ -131,7 +131,7 @@ export const g = {
       g.s.day += 1;
       g.s.time = 0;
       g.s.composure = {};
-      g.s.scene = 'office';
+      g.s.scene = g.case.home || 'office';   // a chapter can wake Shame up somewhere else (Chapter 4: the hideout)
       // A chapter can set a deadline: past its last day, it's over
       const dl = g.case.deadline;
       if (dl && g.s.day > dl.day) {
@@ -152,8 +152,8 @@ export const g = {
       if (g.s.status !== 'playing') return;
       g.s.dayStart = store.snapshot(g.s);
       g.commit();
-      g.go('office');
-      toast(`Day ${g.s.day}`, 'Morning at the office.');
+      g.go(g.case.home || 'office');
+      toast(`Day ${g.s.day}`, g.case.homeText || 'Morning at the office.');
     });
   },
 
