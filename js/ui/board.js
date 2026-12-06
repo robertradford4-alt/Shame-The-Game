@@ -104,7 +104,7 @@ export function openBoard(g) {
       const next = qs.find(([id]) => !g.deduced(id));
       if (next) active = next[0];
       drawAll();
-      msg.innerHTML = rich(`Deduction: ${d.result}${next ? '' : ' That\'s every question. Call {sunny}.'}`);
+      msg.innerHTML = rich(`Deduction: ${d.result}${next ? '' : ' ' + (g.case.boardDone || 'That\'s every question. Call {sunny}.')}`);
     } else {
       sfx.wrong();
       pinboard.classList.remove('shake');

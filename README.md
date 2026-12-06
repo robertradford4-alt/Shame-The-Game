@@ -1,4 +1,4 @@
-# Shame: Beverly Hills Heat — Chapters 1 and 2
+# Shame: Beverly Hills Heat — Chapters 1 to 3
 
 Web game and PC game.
 
@@ -6,8 +6,9 @@ A first-person, Nancy Drew–style detective game. It runs in any modern browser
 
 - **Chapter 1 (Case 1), "The Rodeo Drive Sighting."** The vertical slice from the design doc.
 - **Chapter 2, "The Restaurant Visit."** Two weeks later. Detective Miller, a tossed Malibu beach house, a missing Wayman, a photo of Angela in Tijuana, and Ricky at a waterfront bar called Peaches.
+- **Chapter 3, "Cantina El Faro."** The same night. Mendoza's men Silk and Deacon give Shame until Sunday to return "all twelve pieces." Four days, a deadline on the HUD, Wayman's boat at Pier 9, Club Mirage's back door, and a drive to Tijuana to find Angela.
 
-The title screen lists every chapter. Finishing Chapter 1 offers Chapter 2. There is one save slot; starting a chapter replaces it (the game asks first).
+The title screen lists every chapter. Finishing a chapter offers the next one. There is one save slot; starting a chapter replaces it (the game asks first).
 
 ## Run it
 
@@ -37,12 +38,13 @@ Progress saves automatically in the browser.
 | `js/config.js` | Title and every character name. Rename the game here. |
 | `js/case1/` | Everything specific to Case 1: clues, scenes and hotspots, dialogue, close-ups, cutscenes, deductions, theory, hints |
 | `js/case2/` | Chapter 2, same shape. It starts at the Pelican Grill with $1,540 and no rent due, and ends when Ricky talks |
+| `js/case3/` | Chapter 3. Starts at Peaches the night Chapter 2 ends, with $1,500 and a Sunday deadline; ends at Cantina El Faro |
 | `js/cases.js` | The list of chapters. Add a chapter folder and list it here |
 | `js/ui/` | The engine: scene view with parallax, dialogue, case file, board, computer, map, theory, cutscenes |
 | `js/art/` | Placeholder art (SVG). Each scene is split into back / mid / front layers so Blender renders can replace them one-for-one |
 | `js/game.js` | The `g` API that case data uses (give a clue, add heat, travel, etc.) |
 
-A new chapter is a new folder like `js/case2/` with the same shape, listed in `js/cases.js`. A chapter can set `start` (scene, money, heat), `economy` (`rentDay: null` turns rent off), and relabel a painted map tag with `tag` on a location.
+A new chapter is a new folder like `js/case2/` with the same shape, listed in `js/cases.js`. A chapter can set `start` (scene, money, heat), `economy` (`rentDay: null` turns rent off), relabel a painted map tag with `tag` on a location, and draw a pin for a place the painted map lacks with `pin: '<colour>'`. `deadline: {day, title, label, lose}` puts a countdown on the HUD and loses the chapter on waking after that day. A scene with `noTravel` blocks the map, and `boardDone` replaces the line the board shows when every question is answered.
 
 ## Blender scenes
 
@@ -68,6 +70,10 @@ Each scene renders a `back` layer (the set) and usually a `front` layer (furnitu
 | Wayman's spot | `build_wayman.py` | one | Wayman seated on a crate; TV and basket in front. Chapter 2 uses it empty |
 | The Pelican Grill | `build_grill.py` | day, night | Chapter 2. Miller in the booth across the table; the table and Angela's photo in front |
 | Peaches (bar) | `build_peaches.py` | one | Chapter 2. Bartender behind the bar, Ricky at the far end; the bar and stools in front |
+| Behind Peaches (alley) | `build_alley.py` | one | Chapter 3. Pay phone, dumpster, the matchbook in a puddle |
+| Club Mirage, staff door | `build_mirage.py` | one | Chapter 3. Deacon by the door, linen truck, delivery ledger |
+| Pier 9 | `build_pier.py` | one | Chapter 3. The *Lucky Static* at slip 9 |
+| Cantina El Faro, upstairs | `build_cantina.py` | one | Chapter 3. Angela by the window; the table and her velvet pouch in front |
 
 ### Close-ups
 
@@ -139,14 +145,15 @@ python tools/convert_audio.py --voice "path\to\the\wavs"
 
 That trims each line, evens out loudness across actors, writes `assets/audio/voice/<id>.ogg` and lists the files in `js/voice/manifest.js`. The game plays a line's recording when it comes up, dips the music under it and stops it when the player clicks on. Lines with no recording stay text-only, so voices can arrive a few at a time. The **Voices** slider is in the Sound panel. In the browser console, `shameDebug.voice.unrecorded()` lists the lines you've heard this session that still have no recording.
 
-To make a temporary voice track with ElevenLabs instead, `tools/elevenlabs_voice.py` voices the whole script on Flash v2.5. Each character's voice is set in `VOICES` at the top of the file, and the key is read from the `ELEVENLABS_API_KEY` environment variable. `--plan` shows the credit cost without spending anything, and `--test` makes one short line per character. A plain run makes everything still missing and converts it into the game. Takes are kept in `voice/Case-1/takes/`, so re-running never pays twice. Add `--case 2` for Chapter 2 (Miller, Ricky and the bartender have their own voices in `VOICES`).
+To make a temporary voice track with ElevenLabs instead, `tools/elevenlabs_voice.py` voices the whole script on Flash v2.5. Each character's voice is set in `VOICES` at the top of the file, and the key is read from the `ELEVENLABS_API_KEY` environment variable. `--plan` shows the credit cost without spending anything, and `--test` makes one short line per character. A plain run makes everything still missing and converts it into the game. Takes are kept in `voice/Case-1/takes/`, so re-running never pays twice. Add `--case 2` or `--case 3` for the later chapters (each new character has a voice in `VOICES`).
 
 ## What's placeholder
 
 - **Art.** Every location is rendered and Case 1's cast is painted. The map and the title screen are still placeholders.
-- **Voice.** Chapters 1 and 2 are fully voiced with ElevenLabs, including the remarks Shame makes on arriving somewhere.
+- **Voice.** Chapters 1 to 3 are fully voiced with ElevenLabs, including the remarks Shame makes on arriving somewhere.
 - **Chapter 2 cast.** Miller (seated in the booth), Ricky, the bartender and Mendoza's two enforcers have painted art and expressions. Peaches has its own piano and crowd sound; the Pelican Grill still borrows Case 1 music and ambience (see `js/case2/audio.js`).
-- **Story.** `story/Chapter-2-3-Script.md` is the Chapter 2 script as it plays, plus the Chapter 3 script ("Cantina El Faro") and what Chapter 3 needs built.
+- **Story.** `story/Chapter-2-3-Script.md` is the Chapter 2 script as it plays, plus the Chapter 3 script ("Cantina El Faro"). Chapter 3 is built from it; its meeting at the cantina is Sunday night, the same day as Mendoza's deadline.
+- **Chapter 3 sound and cast.** Silk and Deacon reuse the enforcer art, Lorraine the bartender's. The alley, Club Mirage, Pier 9 and the cantina borrow Case 1 music and ambience (see `js/case3/audio.js`). The border and rooftop panels are drawn SVG.
 - **Peaches' computer** runs searches but has no minigame yet.
 
 ## Tech notes vs. the design doc

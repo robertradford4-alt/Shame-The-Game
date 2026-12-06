@@ -49,6 +49,12 @@ VOICES = {
     'miller':  'nPczCjzI2devNBz1zQrb',   # Brian: weary detective
     'ricky':   'yoZ06aMxZJJ28mfd3POQ',   # Sam: raspy, young, scared
     'bartender': 'XrExE9yKIg1WjnnlVkGX', # Matilda: warm, steady bar owner (she runs Peaches)
+    # Chapter 3
+    'lorraine': 'XrExE9yKIg1WjnnlVkGX',  # Matilda: the bartender, now with a name
+    'angela':  '9BWtsMINqrJLrRacOk9x',   # Aria: low, husky, never quite telling the truth
+    'silk':    'onwK4e9ZLuTAKqWW03F9',   # Daniel: smooth, quiet, polite
+    'deacon':  'JBFqnCBsd6RMkjVDRZzb',   # George: deep, slow
+    'operator': 'SAz9YHcvj6GT2YYXdXww',  # River: the answering service recording
 }
 SPEECH = {'stability': 0.45, 'similarity_boost': 0.8, 'style': 0.0, 'use_speaker_boost': True}
 THOUGHT = {'stability': 0.6, 'similarity_boost': 0.8, 'style': 0.0, 'use_speaker_boost': True}   # calmer inner voice

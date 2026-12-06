@@ -11,6 +11,10 @@ import VALENTIN from '../renders/valentin.js';
 import WAYMAN from '../renders/wayman.js';
 import GRILL from '../renders/grill.js';
 import PEACHES from '../renders/peaches.js';
+import ALLEY from '../renders/alley.js';
+import MIRAGE from '../renders/mirage.js';
+import PIER from '../renders/pier.js';
+import CANTINA from '../renders/cantina.js';
 import CU_SCUFFS from '../renders/cu_scuffs.js';
 import CU_BAG from '../renders/cu_bag.js';
 import CU_LOG from '../renders/cu_log.js';
@@ -27,6 +31,7 @@ export const RENDERS = {
   office: OFFICE, lobby: LOBBY, valet: VALET, stairwell: STAIRWELL, security: SECURITY, room1114: ROOM1114,
   valentin: VALENTIN, wayman: WAYMAN,
   grill: GRILL, peaches: PEACHES,   // Chapter 2
+  alley: ALLEY, mirage: MIRAGE, pier: PIER, cantina: CANTINA,   // Chapter 3
   // close-ups (blender/build_closeups.py)
   cu_scuffs: CU_SCUFFS, cu_bag: CU_BAG, cu_log: CU_LOG, cu_glass: CU_GLASS, cu_envelope: CU_ENVELOPE,
   cu_rent: CU_RENT, cu_photo: CU_PHOTO, cu_mirror: CU_MIRROR,

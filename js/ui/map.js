@@ -7,6 +7,8 @@ import { toast } from './toast.js';
 import { mapArt } from '../art/scenes.js';
 
 export function openMap(g) {
+  const scene = g.case.scenes[g.s.scene];
+  if (scene && scene.noTravel) { toast('Not now', fmt(scene.noTravel)); return; }
   const last = CONFIG.times.length - 1;
   const here = g.case.scenes[g.s.scene].location;
   const arrival = Math.min(g.s.time + 1, last);
@@ -40,7 +42,12 @@ export function openMap(g) {
       t.innerHTML = tag;
       svg.append(t);
     }
+    // a place with no painted pin on the map gets a drawn one
+    const pin = loc.pin
+      ? `<line x1="0" y1="4" x2="6" y2="34" stroke="#2a2118" stroke-width="3"/><circle r="15" fill="${loc.pin}" stroke="#2a2118" stroke-width="3"/><circle cx="-5" cy="-5" r="4" fill="#fff" opacity="0.5"/>`
+      : '';
     grp.innerHTML = `
+      ${pin}
       ${isHere ? '<circle class="here-ring" r="30" fill="none" stroke="#efe4cf" stroke-width="5"/>' : ''}
       ${open ? '' : '<rect x="32" y="-30" width="270" height="84" rx="6" fill="#1a120a" opacity="0.45"/>'}
       <rect x="44" y="58" width="${w}" height="34" rx="4" fill="#0d0b0a" opacity="0.85"/>

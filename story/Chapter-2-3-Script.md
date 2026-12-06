@@ -305,7 +305,7 @@ Choices (composure 3, like Chapter 2's interrogation):
 Hotspots:
 - **A TV set rigged to a car battery.** *He's been watching the news from Tijuana. Channel 12. The cantina's on Channel 12's weather cam.*
 - **A bus ticket stub.** *San Diego to the San Ysidro crossing. One way. Yesterday.* → **Clue: Wayman's bus ticket.**
-- **A note in Wayman's handwriting,** stuck in the porthole: *"Fleur — I'm sorry. I'll bring them to you. Faro, Saturday."* → **Clue: Wayman's note.**
+- **A note in Wayman's handwriting,** stuck in the porthole: *"Fleur — I'm sorry. I'll bring them to you. Faro, Sunday."* → **Clue: Wayman's note.**
 
 **SHAME:** *He ran to her. Eleven diamonds and a guilty conscience, on a bus to Tijuana.*
 
@@ -320,9 +320,9 @@ Hotspots:
 3. **Why is Mendoza letting Shame live?**
    Cards: Miller's "you're going to lead him somewhere" + Ricky's "she kept the twelfth."
    *Wayman has eleven. Angela has one. Mendoza needs both, and Shame is the only one who can find her.*
-4. **Where will they all be on Saturday?**
+4. **Where will they all be on Sunday?**
    Cards: Wayman's note + Servicios Faro *or* Wayman's note + Wayman's bus ticket.
-   *Cantina El Faro, Tijuana. Saturday.*
+   *Cantina El Faro, Tijuana. Sunday.*
 
 ### Scene 8: Leaving town (needs all four deductions)
 

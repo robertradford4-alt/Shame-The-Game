@@ -9,6 +9,10 @@ import { CHARACTERS } from './characters.js';
 export const CAST = {
   nico: 'nico',
   lurker: 'thug',
+  // Chapter 3: Mendoza's enforcers get names, and the bartender is Lorraine
+  silk: 'enforcer1',
+  deacon: 'enforcer2',
+  lorraine: 'bartender',
 };
 
 /**
@@ -22,6 +26,7 @@ const PLACE = {
   miller: { pose: 'seated', scale: 1, dx: 0, dy: 0 },
   // Her art is waist-up with her hands on the bar, so it sits on the bar top instead of her feet.
   bartender: { scale: 0.55, dx: 0, dy: -206 },
+  lorraine: { scale: 0.55, dx: 0, dy: -206 },
 };
 
 /** @param {string} who */

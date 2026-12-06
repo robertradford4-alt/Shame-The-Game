@@ -132,6 +132,12 @@ export const g = {
       g.s.time = 0;
       g.s.composure = {};
       g.s.scene = 'office';
+      // A chapter can set a deadline: past its last day, it's over
+      const dl = g.case.deadline;
+      if (dl && g.s.day > dl.day) {
+        g.lose(dl.lose || 'deadline');
+        return;
+      }
       // Rent
       const e = g.econ();
       if (e.rentDay && g.s.day === e.rentDay) {

@@ -27,6 +27,10 @@ export function renderHud(g) {
     e.rentDay
       ? h('div', { class: 'hud-chip', title: `Rent $${e.rent} due on day ${e.rentDay}` }, h('b', {}, `$${s.money}`), rentIn > 0 ? `rent in ${rentIn}d` : 'rent due')
       : h('div', { class: 'hud-chip', title: 'Money' }, h('b', {}, `$${s.money}`)),
+    g.case.deadline
+      ? h('div', { class: 'hud-chip deadline', title: fmt(g.case.deadline.title || 'Deadline') },
+        h('b', {}, g.case.deadline.day - s.day > 0 ? `${g.case.deadline.day - s.day + 1}d` : 'Last day'), fmt(g.case.deadline.label || 'left'))
+      : null,
     h('div', { class: 'hud-chip' }, 'Heat', heat),
     h('div', { class: 'hud-spacer' }),
     h('button', { class: 'hud-btn', onclick: () => g.casefile() }, 'Case file'),
