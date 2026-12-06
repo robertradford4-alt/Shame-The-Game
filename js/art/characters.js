@@ -55,6 +55,24 @@ export const CHARACTERS = {
       "h": 509
     }
   },
+  "bartender": {
+    "portraits": {
+      "angry": "assets/characters/bartender/portrait-angry.webp",
+      "firm": "assets/characters/bartender/portrait-firm.webp",
+      "happy": "assets/characters/bartender/portrait-happy.webp",
+      "neutral": "assets/characters/bartender/portrait-neutral.webp",
+      "surprised": "assets/characters/bartender/portrait-surprised.webp",
+      "uneasy": "assets/characters/bartender/portrait-uneasy.webp",
+      "watchful": "assets/characters/bartender/portrait-watchful.webp",
+      "welcoming": "assets/characters/bartender/portrait-welcoming.webp",
+      "default": "assets/characters/bartender/portrait.webp"
+    },
+    "stand": {
+      "src": "assets/characters/bartender/stand.webp",
+      "w": 680,
+      "h": 698
+    }
+  },
   "celeste": {
     "portraits": {
       "angry": "assets/characters/celeste/portrait-angry.webp",
@@ -165,6 +183,22 @@ export const CHARACTERS = {
       "h": 709
     }
   },
+  "enforcer1": {
+    "portraits": {},
+    "stand": {
+      "src": "assets/characters/enforcer1/stand.webp",
+      "w": 328,
+      "h": 883
+    }
+  },
+  "enforcer2": {
+    "portraits": {},
+    "stand": {
+      "src": "assets/characters/enforcer2/stand.webp",
+      "w": 339,
+      "h": 847
+    }
+  },
   "mendoza": {
     "portraits": {
       "angry": "assets/characters/mendoza/portrait-angry.webp",
@@ -233,6 +267,30 @@ export const CHARACTERS = {
       "src": "assets/characters/mendoza/stand.webp",
       "w": 264,
       "h": 709
+    }
+  },
+  "miller": {
+    "portraits": {
+      "angry": "assets/characters/miller/portrait-angry.webp",
+      "concerned": "assets/characters/miller/portrait-concerned.webp",
+      "happy": "assets/characters/miller/portrait-happy.webp",
+      "irritated": "assets/characters/miller/portrait-irritated.webp",
+      "neutral": "assets/characters/miller/portrait-neutral.webp",
+      "surprised": "assets/characters/miller/portrait-surprised.webp",
+      "suspicious": "assets/characters/miller/portrait-suspicious.webp",
+      "default": "assets/characters/miller/portrait.webp"
+    },
+    "poses": {
+      "seated": {
+        "src": "assets/characters/miller/seated.webp",
+        "w": 529,
+        "h": 901
+      }
+    },
+    "stand": {
+      "src": "assets/characters/miller/stand.webp",
+      "w": 529,
+      "h": 901
     }
   },
   "nico": {
@@ -390,6 +448,24 @@ export const CHARACTERS = {
       "src": "assets/characters/pruitt/stand.webp",
       "w": 286,
       "h": 709
+    }
+  },
+  "ricky": {
+    "portraits": {
+      "amused": "assets/characters/ricky/portrait-amused.webp",
+      "angry": "assets/characters/ricky/portrait-angry.webp",
+      "annoyed": "assets/characters/ricky/portrait-annoyed.webp",
+      "happy": "assets/characters/ricky/portrait-happy.webp",
+      "neutral": "assets/characters/ricky/portrait-neutral.webp",
+      "relaxed": "assets/characters/ricky/portrait-relaxed.webp",
+      "surprised": "assets/characters/ricky/portrait-surprised.webp",
+      "wary": "assets/characters/ricky/portrait-wary.webp",
+      "default": "assets/characters/ricky/portrait.webp"
+    },
+    "stand": {
+      "src": "assets/characters/ricky/stand.webp",
+      "w": 410,
+      "h": 975
     }
   },
   "shame": {

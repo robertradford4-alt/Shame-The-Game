@@ -6,10 +6,10 @@ import { PEOPLE_FIG as FIG } from '../art/kit.js';
 import { CUTSCENES as CASE1 } from '../case1/cutscenes.js';
 
 // Mendoza's two enforcers in the bar's front doorway (the bar hides them from the waist down).
-// Drawn stand-ins until they get painted art (the thug art only has his newspaper pose).
+// FIG.thug is only the fallback if their painted art is missing.
 const ENFORCERS = [
-  ['enforcer', FIG.thug, { x: 282, y: 612, height: 345 }],
-  ['enforcer', FIG.thug, { x: 372, y: 618, height: 352 }],
+  ['enforcer1', FIG.thug, { x: 262, y: 612, height: 345 }],
+  ['enforcer2', FIG.thug, { x: 388, y: 618, height: 352 }],
 ];
 
 const BANTER = [

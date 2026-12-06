@@ -48,7 +48,7 @@ VOICES = {
     # Chapter 2
     'miller':  'nPczCjzI2devNBz1zQrb',   # Brian: weary detective
     'ricky':   'yoZ06aMxZJJ28mfd3POQ',   # Sam: raspy, young, scared
-    'bartender': '2EiwWnXFnvU5JabPnv8n', # Clyde: gravelly bar owner
+    'bartender': 'XrExE9yKIg1WjnnlVkGX', # Matilda: warm, steady bar owner (she runs Peaches)
 }
 SPEECH = {'stability': 0.45, 'similarity_boost': 0.8, 'style': 0.0, 'use_speaker_boost': True}
 THOUGHT = {'stability': 0.6, 'similarity_boost': 0.8, 'style': 0.0, 'use_speaker_boost': True}   # calmer inner voice

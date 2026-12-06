@@ -18,6 +18,10 @@ export const CAST = {
 const PLACE = {
   // His seated art brings its own crate, laid over the rendered one.
   wayman: { pose: 'seated', scale: 0.97, dx: 22, dy: 22 },
+  // Chapter 2: Miller sits in the booth across the table (the table in front hides his legs).
+  miller: { pose: 'seated', scale: 1, dx: 0, dy: 0 },
+  // Her art is waist-up with her hands on the bar, so it sits on the bar top instead of her feet.
+  bartender: { scale: 0.55, dx: 0, dy: -206 },
 };
 
 /** @param {string} who */

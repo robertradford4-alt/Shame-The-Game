@@ -198,7 +198,7 @@ export const CONVERSATIONS = {
         do: (g) => { g.money(-8, 'Whatever was cheap.'); g.set('poured'); },
         lines: [
           ['bartender', '*(slides a glass and a bottle down the bar)* Eight bucks. Bottle stays where I can see it.'],
-          ['shame', '*I pour slow. Two stools down, the man in the leather jacket is pretending not to watch me.*'],
+          ['shame', '*I pour slow. Two stools down, the man in the maroon shirt is pretending not to watch me.*'],
         ],
         next: 'hub',
       },

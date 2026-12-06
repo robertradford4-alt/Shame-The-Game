@@ -141,7 +141,7 @@ export const CASE = {
     if (!g.has('T_shell')) return 'A beach house with no owner? Let me pull the property records. My computer. Carefully.';
     const open = Object.entries(g.case.deductions).find(([id, d]) => !g.deduced(id) && (!d.visible || d.visible(g)));
     if (open) return `Go to the board. Start with: "${open[1].question}"`;
-    if (!g.flag('met_ricky')) return "Peaches opens in the evening. Order something cheap, sit two stools down from the leather jacket, and DON'T start a fight. I'm serious.";
+    if (!g.flag('met_ricky')) return "Peaches opens in the evening. Order something cheap, sit two stools down from the maroon shirt, and DON'T start a fight. I'm serious.";
     return "Ricky's scared of {mendoza}. So use that. Tell him what you know about the beach house. All of it.";
   },
 };

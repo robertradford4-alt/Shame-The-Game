@@ -144,8 +144,9 @@ To make a temporary voice track with ElevenLabs instead, `tools/elevenlabs_voice
 ## What's placeholder
 
 - **Art.** Every location is rendered and Case 1's cast is painted. The map and the title screen are still placeholders.
-- **Voice.** Case 1 is fully voiced with ElevenLabs. Chapter 2's script is ready in `voice/Case-2/` but not voiced yet.
-- **Chapter 2 cast.** Miller, Ricky, the bartender and Mendoza's two enforcers are drawn stand-ins until painted art arrives. The grill and the bar borrow Case 1 music and ambience (see `js/case2/audio.js`).
+- **Voice.** Chapters 1 and 2 are fully voiced with ElevenLabs, including the remarks Shame makes on arriving somewhere.
+- **Chapter 2 cast.** Miller (seated in the booth), Ricky, the bartender and Mendoza's two enforcers have painted art and expressions. Peaches has its own piano and crowd sound; the Pelican Grill still borrows Case 1 music and ambience (see `js/case2/audio.js`).
+- **Story.** `story/Chapter-2-3-Script.md` is the Chapter 2 script as it plays, plus the Chapter 3 script ("Cantina El Faro") and what Chapter 3 needs built.
 - **Peaches' computer** runs searches but has no minigame yet.
 
 ## Tech notes vs. the design doc

@@ -83,7 +83,7 @@ export const SCENES = {
     art: () => rendered('peaches', 3, { figures: [['bartender', FIG.bartender], ['ricky', FIG.ricky]] }),
     hotspots: [
       { id: 'bartender', ...spot('peaches', 'bartender', { x: 510, y: 263, w: 124, h: 273 }), kind: 'talk', label: 'Bartender', do: (g) => g.talk('bartender') },
-      { id: 'ricky', ...spot('peaches', 'ricky', { x: 1267, y: 210, w: 190, h: 418 }), kind: 'talk', label: 'Man in the leather jacket',
+      { id: 'ricky', ...spot('peaches', 'ricky', { x: 1267, y: 210, w: 190, h: 418 }), kind: 'talk', label: 'Man in the maroon shirt',
         do: (g) => (g.flag('poured') ? g.talk('ricky') : g.bark("Can't just walk up on him. Get a drink. Sit down two stools away. Look like you belong here. That part's easy.")) },
       { id: 'bottle', ...spot('peaches', 'bottle', { x: 769, y: 324, w: 82, h: 132 }), kind: 'look', label: 'Your bottle', if: (g) => g.flag('poured'),
         do: (g) => g.bark("Whatever's cheap. It tastes like it's mad at me.") },
@@ -96,7 +96,7 @@ export const SCENES = {
         do: (g) => { g.set('saw_exit'); g.bark("Back exit. Good to know where it is. In this job you always know where the back door is."); } },
       { id: 'door', ...spot('peaches', 'door', { x: 219, y: 220, w: 197, h: 394 }), kind: 'go', label: 'Leave', do: (g) => g.travel() },
     ],
-    onEnter: (g) => firstVisit(g, 'peaches', "Peaches. Dim lights, cheap beer and desperation. And there he is. Leather jacket, end of the bar, waiting for somebody who isn't coming."),
+    onEnter: (g) => firstVisit(g, 'peaches', "Peaches. Dim lights, cheap beer and desperation. And there he is. Maroon shirt, gold chain, end of the bar, waiting for somebody who isn't coming."),
   },
 };
 

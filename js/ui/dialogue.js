@@ -88,7 +88,7 @@ async function enter(nodeId) {
 }
 
 /** The face each person makes when cornered, or storming out. Anyone not listed just looks angry. */
-const CORNERED = { pruitt: 'getout', nico: 'confess', 'nico-alt': 'confess' };
+const CORNERED = { pruitt: 'getout', nico: 'confess', 'nico-alt': 'confess', ricky: 'wary', bartender: 'firm' };
 
 /**
  * Expression to show for a line. An authored mood wins; then the reaction to Shame's last move

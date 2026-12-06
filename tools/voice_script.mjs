@@ -85,6 +85,7 @@ for (const file of ORDER) {
         const after = row.slice(hit.index + lit.length).match(/^\s*,\s*'(\w+)'/);
         who = after ? after[1] : 'shame';
       } else if (/caption\(\s*$/.test(before)) who = 'shame';
+      else if (/firstVisit\(\s*g,\s*'[^']*',\s*$/.test(before)) who = 'shame';             // a remark on arriving somewhere
       else if (/firstBark:\s*$/.test(before)) who = 'shame';
       else if (file === 'conversations.js' && /\bsay:\s*$/.test(before)) who = 'shame';
       else if (file === 'conversations.js' && /\btext:\s*$/.test(before) && !/\bsay:/.test(row)) who = 'shame';
