@@ -347,12 +347,8 @@ export function portraitPanel(portraitSvg, bgA = '#2a1a12', bgB = '#000') {
 }
 
 export function nightArt() {
-  return `<svg ${VB}>
-    <defs>${lin('ntSky', [[0, '#020308'], [1, '#141024']])}</defs>
-    <rect width="1600" height="900" fill="url(#ntSky)"/>
-    ${skyline(0, 300, 1600, 600, 3, 77)}
-    <text x="800" y="200" text-anchor="middle" font-family="Oswald, Impact, sans-serif" font-size="40" letter-spacing="16" fill="#efe4cf" opacity="0.8">WILSHIRE BLVD · 2 AM</text>
-  </svg>`;
+  // The user's painted night skyline (assets/scenes/sky/night.webp).
+  return '<img src="assets/scenes/sky/night.webp" alt="" draggable="false">';
 }
 
 export function chaseArt() {

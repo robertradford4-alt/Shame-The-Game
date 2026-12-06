@@ -16,7 +16,7 @@ export const angelaHere = (g) => !g.at('Afternoon') && !(setUp(g) && g.at('Night
 export const silkWaiting = (g) => g.flag('silk_note') && !g.flag('met_silk');
 
 const ANGELA_AT = { x: 1240, y: 800, height: 360 };
-const SILK_AT = { x: 640, y: 800, height: 340 };
+const SILK_AT = { x: 1010, y: 845, height: 360 };
 
 function firstVisit(g, key, text) {
   if (g.flag('bark:' + key)) return;

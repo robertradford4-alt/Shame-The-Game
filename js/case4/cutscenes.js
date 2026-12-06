@@ -116,7 +116,7 @@ export const CUTSCENES = {
 
   closing: () => [
     {
-      art: renderedPanel('office', 0, { figures: [['peaches', FIG.peaches], ['lorraine', FIG.bartender, { x: 330, y: 800, height: 360 }]] }),
+      art: renderedPanel('office', 0, { figures: [['peaches', FIG.peaches], ['lorraine', FIG.bartender, { x: 620, y: 810, height: 360 }]] }),
       caption: 'The office · Thursday morning',
       music: 'angela-theme',
       lines: [

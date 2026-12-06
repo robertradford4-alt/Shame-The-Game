@@ -52,7 +52,7 @@ export const CHARACTERS = {
     "stand": {
       "src": "assets/characters/angela/stand.webp",
       "w": 184,
-      "h": 509
+      "h": 520
     }
   },
   "bartender": {
@@ -207,7 +207,7 @@ export const CHARACTERS = {
     "stand": {
       "src": "assets/characters/enforcer2/stand.webp",
       "w": 339,
-      "h": 847
+      "h": 863
     }
   },
   "mendoza": {
@@ -421,7 +421,7 @@ export const CHARACTERS = {
     "stand": {
       "src": "assets/characters/peaches/stand.webp",
       "w": 193,
-      "h": 518
+      "h": 533
     }
   },
   "pruitt": {
@@ -522,7 +522,7 @@ export const CHARACTERS = {
     "stand": {
       "src": "assets/characters/shame/stand.webp",
       "w": 201,
-      "h": 512
+      "h": 523
     }
   },
   "sunny": {
