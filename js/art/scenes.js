@@ -309,8 +309,8 @@ export function waymanArt({ wayman = true } = {}) {
 
 // ---------------------------------------------------------------- Map
 /** The city map (painted art). Pins are part of the picture; js/ui/map.js lays click areas over them. */
-export function mapArt() {
-  return `<svg ${VB}><image href="assets/ui/map.webp" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/></svg>`;
+export function mapArt(src = 'assets/ui/map.webp') {
+  return `<svg ${VB}><image href="${src}" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/></svg>`;
 }
 
 // ---------------------------------------------------------------- Title background

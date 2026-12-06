@@ -56,6 +56,7 @@ export const CUTSCENES = {
         ['silk', 'Then you had better start looking. You have until Sunday.'],
         ['narr', '*The big one steps toward me. Behind the bar, two hammers cock.*'],
       ],
+      sounds: { 3: 'shotgun-cock' },
     },
     {
       art: renderedPanel('peaches', 3, { figures: [...DOORWAY, lorraine()] }),
@@ -70,6 +71,7 @@ export const CUTSCENES = {
     {
       art: renderedPanel('peaches', 3, { figures: [lorraine()] }),
       music: 'peaches-piano',
+      sounds: { 0: 'door-close' },
       lines: [
         ['narr', '*They leave. The door closes. The piano player starts again like nothing happened.*'],
         ['shame', 'You keep that under the bar every night?'],
@@ -95,7 +97,7 @@ export const CUTSCENES = {
     {
       art: borderArt(),
       caption: 'San Ysidro · Dusk',
-      music: 'angela-theme',
+      music: 'i-love-la',
       lines: [
         ['narr', "*Three lanes of brake lights, a sky the color of a bruise, and a black sedan four cars back that's been four cars back since Long Beach.*"],
         ['narr', "*Let him follow. I'm the bait. I just have to be faster than the hook.*"],
@@ -106,7 +108,7 @@ export const CUTSCENES = {
   closing: () => [
     {
       art: renderedPanel('cantina', 3, { figures: [['deacon', FIG.thug, { x: 700, y: 612, height: 372 }], ['silk', FIG.thug, { x: 640, y: 626, height: 356 }], ['angela', FIG.angela]] }),
-      music: 'mendoza-theme',
+      sounds: { 0: 'footsteps-stairs', 2: 'car-horn' },
       lines: [
         ['narr', '*The door opens. Silk in the doorway. Deacon behind him, filling the hall.*'],
         ['silk', 'Mr. Shame. Miss Fleur. Thank you both for being so easy to find.'],

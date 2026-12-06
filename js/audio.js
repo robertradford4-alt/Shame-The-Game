@@ -229,7 +229,20 @@ function noise(dur = 0.08, gain = 0.2) {
   } catch { /* audio unavailable */ }
 }
 
+/** A one-shot sound effect from assets/audio/sfx/ (a shotgun, a door, a phone). The music keeps playing. */
+async function effect(name) {
+  if (!ctx || ctx.state !== 'running' || vol.muted) return;
+  const buf = await load(`assets/audio/sfx/${name}.ogg`);
+  if (!buf) return;
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  src.connect(bus.sfx);
+  src.start();
+}
+
 export const sfx = {
+  /** Play assets/audio/sfx/<name>.ogg once. */
+  play(name) { effect(name); },
   clue() { music.sting('clue-found'); },
   pin() { noise(0.06, 0.35); music.sting('deduction-correct'); },
   wrong() { tone({ freq: 220, type: 'sawtooth', dur: 0.25, gain: 0.07, slide: -90 }); },

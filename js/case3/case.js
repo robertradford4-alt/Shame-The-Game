@@ -45,17 +45,19 @@ export const CASE = {
   conversations: CONVERSATIONS,
   cutscenes: CUTSCENES,
   audio: AUDIO,
+  /** This chapter's painted map: Club Mirage, Pier 9 and the Pelican Grill are on it. */
+  map: 'assets/ui/map-ch3.webp',
 
   locations: [
-    { id: 'office', name: 'Shame Investigations', scene: 'office', x: 266, y: 244, blurb: 'Wilshire Blvd · the office', open: () => true },
-    { id: 'grill', name: 'The Pelican Grill', scene: 'grill', x: 1194, y: 234, tag: { x: 24, y: 0, w: 240, h: 52, size: 20 },
+    { id: 'office', name: 'Shame Investigations', scene: 'office', x: 260, y: 247, blurb: 'Wilshire Blvd · the office', open: () => true },
+    { id: 'grill', name: 'The Pelican Grill', scene: 'grill', x: 1191, y: 234,
       blurb: 'Waterfront diner · Miller mornings and afternoons', closedText: 'Miller only eats breakfast and lunch here', open: (g, t) => t === 0 || t === 1 },
     { id: 'peaches', name: 'Peaches', scene: 'peaches', x: 1072, y: 652, tag: { x: 32, y: -2, w: 250, h: 56, size: 22 },
       blurb: 'Bar on the waterfront · Lorraine', closedText: 'Opens in the evening', open: (g, t) => t === 2 || t === 3 },
-    { id: 'pier', name: 'Pier 9', scene: 'pier', x: 280, y: 662, tag: { x: 26, y: -2, w: 230, h: 56, size: 22 },
+    { id: 'pier', name: 'Pier 9', scene: 'pier', x: 277, y: 799, statusX: 205, statusY: -10,
       blurb: "San Pedro marina · slip 9", closedText: (g) => (g.has('C_slip') ? 'Closed at that hour' : 'Just a marina. No reason to go.'),
       open: (g) => g.has('C_slip') },
-    { id: 'mirage', name: 'Club Mirage', scene: 'mirage', x: 700, y: 470, pin: '#c0267a', tag: { x: 26, y: -28, w: 230, h: 52, size: 21 },
+    { id: 'mirage', name: 'Club Mirage', scene: 'mirage', x: 622, y: 390,
       blurb: "{mendoza}'s club · the staff door", closedText: (g) => (g.has('C_match') ? 'Staff door opens at night. Leave in the evening.' : "{mendoza}'s club. Not without a reason."),
       open: (g, t) => g.has('C_match') && t === 3 },
   ],

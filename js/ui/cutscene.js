@@ -46,6 +46,7 @@ export function playCutscene(g, id, then = () => {}) {
       return showPanel();
     }
     const [who, text] = panel.lines[l];
+    if (panel.sounds && panel.sounds[l]) sfx.play(panel.sounds[l]);
     voice.say(who, text);
     const person = g.case.people[who];
     line.innerHTML = (who === 'narr' || !person ? '' : `<b>${fmt(person.name)}</b>`) + rich(text);

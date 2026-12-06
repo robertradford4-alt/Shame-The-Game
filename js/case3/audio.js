@@ -1,21 +1,23 @@
 // @ts-check
-// Chapter 3 sound. Peaches keeps its piano and crowd; the new places borrow Case 1 cues until they get their own:
-// drop files into assets/audio/<music|ambience>/ and rename them here.
+// Chapter 3 sound. Peaches keeps its piano and crowd; the office keeps Case 1's cues.
+// New for this chapter: club-mirage, pier-9, cantina-el-faro, i-love-la (the drive south) and the-escape (the closing),
+// plus room sound for the alley, the club's back door, the cantina and the Pelican Grill. One-shot effects are in
+// assets/audio/sfx/ and fire from cutscene panels (sounds: { line: 'name' }) and hotspots (sfx.play).
 
 export const AUDIO = {
   scenes: {
     office: { music: 'office-investigation', day: 'office-day', night: 'office-night' },
-    grill: { music: 'office-investigation', day: 'belcourt-lobby-day', night: 'belcourt-lobby-night' },
+    grill: { music: 'office-investigation', day: 'pelican-grill', night: 'pelican-grill' },
     peaches: { music: 'peaches-piano', day: 'peaches-bar', night: 'peaches-bar' },
-    alley: { music: 'waymans-spot', day: 'service-stairs', night: 'service-stairs' },
-    mirage: { music: 'mendoza-theme', day: 'valet-stand-night', night: 'valet-stand-night' },
-    pier: { music: 'waymans-spot', day: 'valet-stand-night', night: 'valet-stand-night' },
-    cantina: { music: 'angela-theme', day: 'room-1114-night', night: 'room-1114-night' },
+    alley: { music: 'waymans-spot', day: 'alley-night', night: 'alley-night' },
+    mirage: { music: 'club-mirage', day: 'club-mirage-back', night: 'club-mirage-back' },
+    pier: { music: 'pier-9', day: 'waymans-spot-night', night: 'waymans-spot-night' },
+    cantina: { music: 'cantina-el-faro', day: 'cantina-night', night: 'cantina-night' },
   },
   cutscenes: {
     opening: 'mendoza-theme',
-    border: 'angela-theme',
-    closing: 'mendoza-theme',
+    border: 'i-love-la',
+    closing: 'the-escape',
     lose_burned: 'mendoza-theme',
     lose_deadline: 'mendoza-theme',
   },

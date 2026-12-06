@@ -2,6 +2,7 @@
 // Chapter 3 scenes. Hotspot rectangles are in the 1600x900 art space; Ctrl+Shift+D outlines them.
 import { rendered, spot, RENDERS } from '../art/rendered.js';
 import { PEOPLE_FIG as FIG } from '../art/kit.js';
+import { sfx } from '../audio.js';
 
 export const millerHere = (g) => g.at('Morning', 'Afternoon');
 /** Every board question answered: Shame knows where to be on Sunday. */
@@ -48,6 +49,7 @@ export const SCENES = {
         do: (g) => g.bark('Size eleven, running. Then not running. He stopped at the pay phone to make a call.') },
       { id: 'phone', ...spot('alley', 'phone', { x: 615, y: 317, w: 84, h: 170 }), kind: 'look', label: 'Pay phone',
         do: (g) => {
+          sfx.play('coin-drop');
           if (!g.flag('redial')) { g.set('redial'); g.money(-1, 'A quarter for the redial. Plus inflation.'); }
           g.bark('Receiver still swinging. I drop a quarter and hit redial. Busy signal. Ricky called somebody who did not want to hear from him.');
         } },
@@ -73,7 +75,7 @@ export const SCENES = {
       { id: 'phone', ...spot('office', 'phone', { x: 600, y: 530, w: 140, h: 80 }), kind: 'use', label: 'Phone',
         do: (g) => {
           if (g.flag('ricky_will_call') && !g.flag('ricky_called') && !g.has('C_match')) return g.bark("Ricky's going to call tonight. I want something to hit him with first. Whatever he dropped in that alley.");
-          if (g.flag('ricky_will_call') && !g.flag('ricky_called') && g.at('Evening', 'Night')) return g.talk('ricky');
+          if (g.flag('ricky_will_call') && !g.flag('ricky_called') && g.at('Evening', 'Night')) { sfx.play('phone-ring'); return g.talk('ricky'); }
           if (g.flag('ricky_will_call') && !g.flag('ricky_called')) return g.bark('Miller said Ricky would call tonight. A man like Ricky only calls after dark.');
           return g.bark('Nobody to call. Nobody who would pick up.');
         } },

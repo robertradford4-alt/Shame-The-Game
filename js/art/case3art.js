@@ -2,7 +2,6 @@
 // Chapter 3 art drawn in SVG (1600x900): Ricky's matchbook, the Club Mirage ledger, Wayman's note and bus ticket,
 // and the cutscene panels for the border crossing and the rooftop run.
 import { VB } from './kit.js';
-import { art } from './sprites.js';
 
 const HAND = 'font-family="Segoe Print, Bradley Hand, Comic Sans MS, cursive"';
 const TYPE = 'font-family="Courier New, Courier, monospace"';
@@ -121,59 +120,12 @@ export function ticketArt() {
   </svg>`;
 }
 
-/** San Ysidro at dusk: three lanes of brake lights and the booths. */
+/** San Ysidro at dusk: the painted border crossing. */
 export function borderArt() {
-  const cars = [];
-  for (let lane = 0; lane < 3; lane++) {
-    for (let k = 0; k < 7; k++) {
-      const y = 860 - k * 70 - lane * 6;
-      const s = 1 - k * 0.11;
-      const x = 800 + (lane - 1) * 330 * s;
-      cars.push(`<g transform="translate(${x} ${y}) scale(${s})">
-        <rect x="-110" y="-60" width="220" height="70" rx="16" fill="#111"/>
-        <rect x="-80" y="-100" width="160" height="50" rx="14" fill="#161616"/>
-        <rect x="-100" y="-40" width="40" height="16" rx="5" fill="#ff2a1a"/><rect x="60" y="-40" width="40" height="16" rx="5" fill="#ff2a1a"/>
-        <ellipse cx="-80" cy="-32" rx="60" ry="22" fill="#ff2a1a" opacity="0.18"/><ellipse cx="80" cy="-32" rx="60" ry="22" fill="#ff2a1a" opacity="0.18"/>
-      </g>`);
-    }
-  }
-  return `<svg ${VB}>
-    <defs><linearGradient id="bdSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1030"/><stop offset="0.5" stop-color="#6a2a4a"/><stop offset="0.75" stop-color="#d0643a"/><stop offset="1" stop-color="#2a1a20"/></linearGradient></defs>
-    <rect width="1600" height="900" fill="url(#bdSky)"/>
-    <path d="M0 470 L200 440 L360 460 L560 420 L760 450 L980 410 L1200 445 L1400 425 L1600 450 V560 H0 Z" fill="#2a1520" opacity="0.9"/>
-    <rect x="200" y="300" width="1200" height="60" fill="#1a1a22"/>
-    <text x="800" y="344" text-anchor="middle" ${DISPLAY} font-size="40" letter-spacing="14" fill="#f2d79a">MEXICO · SAN YSIDRO</text>
-    ${Array.from({ length: 6 }, (_, i) => `<rect x="${260 + i * 200}" y="360" width="22" height="140" fill="#1a1a22"/><rect x="${230 + i * 200}" y="420" width="80" height="80" fill="#22222c"/><rect x="${245 + i * 200}" y="435" width="50" height="25" fill="#f2d79a" opacity="0.7"/>`).join('')}
-    <rect x="0" y="500" width="1600" height="400" fill="#141016"/>
-    ${cars.reverse().join('')}
-    <rect width="1600" height="900" fill="#ff6a3a" opacity="0.06"/>
-  </svg>`;
+  return '<img src="assets/scenes/case3/border.webp" alt="" draggable="false">';
 }
 
-/** Rooftops of Avenida Revolución at night: Angela and Shame running, Wayman's car below with its horn stuck. */
+/** Shame and Angela running across the roof under the El Faro sign (painted). */
 export function rooftopArt() {
-  const a = art('angela');
-  const her = a && a.walk && a.walk[2] ? `<image href="${a.walk[2].src}" x="760" y="330" width="${330 * a.walk[2].w / a.walk[2].h}" height="330" preserveAspectRatio="xMidYMax meet" style="filter:brightness(0.55) saturate(0.8)"/>` : '';
-  const s = art('shame');
-  const him = s && s.walk && s.walk[3] ? `<image href="${s.walk[3].src}" x="560" y="300" width="${360 * s.walk[3].w / s.walk[3].h}" height="360" preserveAspectRatio="xMidYMax meet" style="filter:brightness(0.5) saturate(0.8)"/>` : '';
-  return `<svg ${VB}>
-    <defs><linearGradient id="rfSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05040c"/><stop offset="1" stop-color="#2a1030"/></linearGradient>
-      <radialGradient id="rfNeon" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff4a9a" stop-opacity="0.5"/><stop offset="1" stop-color="#ff4a9a" stop-opacity="0"/></radialGradient></defs>
-    <rect width="1600" height="900" fill="url(#rfSky)"/>
-    ${Array.from({ length: 60 }, (_, i) => `<circle cx="${(i * 263) % 1600}" cy="${(i * 97) % 300}" r="${i % 3 ? 1.2 : 2}" fill="#fff" opacity="0.5"/>`).join('')}
-    <path d="M0 520 H180 V470 H420 V540 H700 V500 H1000 V560 H1240 V480 H1600 V900 H0 Z" fill="#0b0810"/>
-    ${Array.from({ length: 14 }, (_, i) => `<rect x="${40 + i * 112}" y="${600 + (i % 3) * 40}" width="34" height="46" fill="#f2b04a" opacity="${0.25 + (i % 4) * 0.12}"/>`).join('')}
-    <ellipse cx="1250" cy="420" rx="300" ry="160" fill="url(#rfNeon)"/>
-    <text x="1250" y="440" text-anchor="middle" ${DISPLAY} font-size="80" letter-spacing="10" fill="#ff7ab8">EL FARO</text>
-    <path d="M1440 470 l25 -110 l25 110 Z" fill="none" stroke="#6aff9a" stroke-width="6"/>
-    <path d="M0 660 H1600" stroke="#1a1420" stroke-width="10"/>
-    ${him}${her}
-    <g transform="translate(330 820)">
-      <rect x="-150" y="-70" width="300" height="80" rx="20" fill="#3a2a1a"/>
-      <rect x="-100" y="-120" width="190" height="60" rx="18" fill="#2a1e14"/>
-      <ellipse cx="160" cy="-30" rx="140" ry="40" fill="#fff2a8" opacity="0.25"/>
-      <circle cx="140" cy="-30" r="14" fill="#fff2a8"/>
-      <text x="-40" y="-150" ${HAND} font-size="40" fill="#f2d79a" transform="rotate(-8 -40 -150)">BEEP BEEP BEEEEP</text>
-    </g>
-  </svg>`;
+  return '<img src="assets/scenes/case3/rooftop.webp" alt="" draggable="false">';
 }

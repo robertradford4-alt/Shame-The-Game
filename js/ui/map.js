@@ -14,7 +14,7 @@ export function openMap(g) {
   const arrival = Math.min(g.s.time + 1, last);
   const night = g.s.time >= last;
 
-  const wrap = h('div', { style: { position: 'absolute', inset: '0' }, html: mapArt() });
+  const wrap = h('div', { style: { position: 'absolute', inset: '0' }, html: mapArt(g.case.map) });
   const svg = wrap.querySelector('svg');
   const NS = 'http://www.w3.org/2000/svg';
 
@@ -46,12 +46,14 @@ export function openMap(g) {
     const pin = loc.pin
       ? `<line x1="0" y1="4" x2="6" y2="34" stroke="#2a2118" stroke-width="3"/><circle r="15" fill="${loc.pin}" stroke="#2a2118" stroke-width="3"/><circle cx="-5" cy="-5" r="4" fill="#fff" opacity="0.5"/>`
       : '';
+    // the status line sits under the tag; loc.statusX/statusY move it (e.g. beside a pin near the bottom edge)
+    const sy = loc.statusY ?? 58, sx = loc.statusX ?? 44;
     grp.innerHTML = `
       ${pin}
       ${isHere ? '<circle class="here-ring" r="30" fill="none" stroke="#efe4cf" stroke-width="5"/>' : ''}
       ${open ? '' : '<rect x="32" y="-30" width="270" height="84" rx="6" fill="#1a120a" opacity="0.45"/>'}
-      <rect x="44" y="58" width="${w}" height="34" rx="4" fill="#0d0b0a" opacity="0.85"/>
-      <text x="58" y="81" fill="${isHere ? '#efe4cf' : open ? '#f08a4b' : '#a89880'}" font-family="Segoe UI, sans-serif" font-size="19">${status}</text>
+      <rect x="${sx}" y="${sy}" width="${w}" height="34" rx="4" fill="#0d0b0a" opacity="0.85"/>
+      <text x="${sx + 14}" y="${sy + 23}" fill="${isHere ? '#efe4cf' : open ? '#f08a4b' : '#a89880'}" font-family="Segoe UI, sans-serif" font-size="19">${status}</text>
       <rect class="hit" x="-34" y="-44" width="340" height="140" fill="transparent"/>`;
     grp.addEventListener('click', () => {
       if (isHere) { closeModal(); g.go(loc.scene); return; }
