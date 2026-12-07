@@ -3,6 +3,7 @@
 // All six places are drawn stand-ins until painted art arrives. Script: story/Chapter-6-Script.md.
 import { rendered, spot, RENDERS } from '../art/rendered.js';
 import { PEOPLE_FIG as FIG } from '../art/kit.js';
+import { sfx } from '../audio.js';
 
 /** Every board question answered. */
 export const boardDone = (g) => ['D1', 'D2', 'D3', 'D4'].every((d) => g.deduced(d));
@@ -22,7 +23,7 @@ export const SCENES = {
   hotel: {
     location: 'hotel',
     name: 'Hotel Bóvedas · Room 14',
-    art: (g) => rendered('hotel', g.s.time, { figures: [['peaches', FIG.peaches]] }),
+    art: (g) => rendered('hotel', g.s.time, { figures: [['peachesHat', FIG.peaches]] }),
     hotspots: [
       { id: 'door', ...spot('hotel', 'door', { x: 60, y: 180, w: 180, h: 470 }), kind: 'go', label: 'Out into the city', do: (g) => g.travel() },
       { id: 'newspaper', ...spot('hotel', 'newspaper', { x: 90, y: 680, w: 180, h: 70 }), kind: 'look', label: 'Newspaper under the door',
@@ -30,7 +31,7 @@ export const SCENES = {
           if (g.give('C_paper')) return g.talk('paper');
           g.bark('El Universal. {angela} on page three, between two cops. She looks like she\'s the one arresting them.');
         } },
-      { id: 'computer', ...spot('hotel', 'computer', { x: 255, y: 240, w: 150, h: 100 }), kind: 'use', label: 'The lobby computer (downstairs)', do: (g) => g.computer() },
+      { id: 'computer', ...spot('hotel', 'computer', { x: 255, y: 240, w: 150, h: 100 }), kind: 'use', label: 'The lobby computer (downstairs)', do: (g) => { sfx.play('dial-up'); g.computer(); } },
       { id: 'postcard', ...spot('hotel', 'postcard', { x: 430, y: 430, w: 115, h: 75 }), kind: 'look', label: 'The postcard',
         do: (g) => g.bark('The balcony on the front is Casa Marisol. On the back, a kiss. She knew I\'d stand right where the photographer stood.') },
       { id: 'file', ...spot('hotel', 'file', { x: 552, y: 440, w: 125, h: 60 }), kind: 'look', label: 'The claim file',
@@ -62,7 +63,7 @@ export const SCENES = {
       { id: 'fountain', ...spot('casa', 'fountain', { x: 630, y: 490, w: 340, h: 190 }), kind: 'look', label: 'Dry fountain',
         do: (g) => g.bark('She was sitting right here, waiting. Like she\'d been waiting all week. Maybe she had.') },
       { id: 'grate', ...spot('casa', 'grate', { x: 690, y: 712, w: 220, h: 72 }), kind: 'look', label: 'Cistern grate',
-        do: (g) => g.bark('Last night I was down there. I can still smell it on my coat.') },
+        do: (g) => sfx.play('grate') || g.bark('Last night I was down there. I can still smell it on my coat.') },
       { id: 'study', ...spot('casa', 'study', { x: 170, y: 140, w: 200, h: 240 }), kind: 'look', label: 'The study',
         do: (g) => g.bark('An empty frame on the wall where a portrait used to hang. Behind it, a safe, open, rusted on its hinges. Twelve stones used to sit in there.') },
       { id: 'angela', ...spot('casa', 'angela', { x: 700, y: 140, w: 200, h: 240 }), kind: 'look', label: "{angela}'s room",
@@ -80,6 +81,7 @@ export const SCENES = {
       { id: 'tile', ...spot('casa', 'tile', { x: 1280, y: 236, w: 60, h: 60 }), kind: 'use', label: 'The blue tile', if: (g) => g.flag('saw_tomas_room'),
         do: (g) => {
           if (g.has('C_notebook')) return g.bark('A hole in the plaster where a boy kept his secrets. Empty now. I have them.');
+          sfx.play('tile-loose');
           g.bark('It comes away in my hand. Behind it, a hole in the plaster, and a schoolboy\'s notebook wrapped in a plastic bag.');
           g.give('C_notebook');
           g.give('C_torn');
@@ -105,10 +107,12 @@ export const SCENES = {
       { id: 'ines', ...spot('plaza', 'ines', { x: 860, y: 450, w: 130, h: 320 }), kind: 'talk', label: 'Doña Inés', do: (g) => g.talk('ines') },
       { id: 'cart', ...spot('plaza', 'cart', { x: 990, y: 320, w: 300, h: 450 }), kind: 'look', label: 'Juice cart',
         do: (g) => g.bark('Mango, lulo, maracuyá, and a little carved wooden bird hanging from the umbrella, turning in the breeze.') },
+      { id: 'bird', ...spot('plaza', 'bird', { x: 1040, y: 225, w: 140, h: 150 }), kind: 'look', label: 'Wooden bird',
+        do: (g) => g.bark(g.has('C_pelican') ? 'The bird on her umbrella. Same notch in the beak as the one in my pocket.' : 'A little carved bird hanging from the umbrella, turning in the breeze. Somebody with patient hands made that.') },
       { id: 'church', ...spot('plaza', 'church', { x: 420, y: 60, w: 760, h: 340 }), kind: 'look', label: 'The church',
         do: (g) => g.bark('Iglesia de la Trinidad. Older than my country. The bells don\'t care what time it is.') },
       { id: 'kids', ...spot('plaza', 'kids', { x: 440, y: 590, w: 240, h: 130 }), kind: 'look', label: 'Kids playing soccer',
-        do: (g) => g.bark('Two kids kicking a ball against the church steps. Somebody\'s going to break a window. Somebody always does.') },
+        do: (g) => g.bark('Kids kicking a ball across the plaza, aiming at the church steps. Somebody\'s going to break a window. Somebody always does.') },
       { id: 'exit', ...spot('plaza', 'exit', { x: 0, y: 540, w: 150, h: 200 }), kind: 'go', label: 'Leave', do: (g) => g.travel() },
     ],
     onEnter: (g) => firstVisit(g, 'plaza6', 'Getsemaní, outside the walls. Pigeons, a church, and a tiny old woman cutting a mango with a very big knife.'),
@@ -186,7 +190,9 @@ export const SCENES = {
     },
     hotspots: [
       { id: 'pelicans', ...spot('walls', 'pelicans', { x: 805, y: 520, w: 100, h: 90 }), kind: 'look', label: 'Wooden pelicans',
-        do: (g) => g.bark(g.flag('finale') ? 'Thirteen pelicans now.' : 'Twelve birds in a cannon slot, one for every year. The oldest are almost worn smooth. They all have the same notch in the beak.') },
+        do: (g) => g.bark(g.flag('finale') ? 'Thirteen pelicans now.' : 'Twelve birds lined up in the niches by the cannon, one for every year. The oldest are almost worn smooth. They all have the same notch in the beak.') },
+      { id: 'pelicans2', ...spot('walls', 'pelicans2', { x: 805, y: 520, w: 100, h: 90 }), kind: 'look', label: 'Wooden pelicans',
+        do: (g) => g.bark(g.flag('finale') ? 'Thirteen pelicans now.' : 'Twelve birds lined up in the niches by the cannon, one for every year. The oldest are almost worn smooth. They all have the same notch in the beak.') },
       { id: 'drop', ...spot('walls', 'drop', { x: 900, y: 430, w: 500, h: 110 }), kind: 'look', label: 'The drop',
         do: (g) => g.bark('Forty feet to the rocks. At high tide, more like water. If you went over in the dark, and you were nineteen, and lucky, and the fishermen were out...') },
       { id: 'city', ...spot('walls', 'city', { x: 0, y: 230, w: 560, h: 290 }), kind: 'look', label: 'The old city',

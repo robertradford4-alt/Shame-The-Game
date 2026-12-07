@@ -7,8 +7,6 @@ import { CONVERSATIONS } from './conversations.js';
 import { CUTSCENES } from './cutscenes.js';
 import { AUDIO } from './audio.js';
 
-/** Painted-pin stand-in: a drawn pin and a paper tag with the place name. */
-const TAG = (w) => ({ x: 24, y: -24, w, h: 44, size: 18 });
 
 export const CASE = {
   name: 'The Walled City',
@@ -59,23 +57,23 @@ export const CASE = {
   conversations: CONVERSATIONS,
   cutscenes: CUTSCENES,
   audio: AUDIO,
-  /** The Cartagena map (a drawn stand-in, so every place gets a drawn pin and a paper tag). */
-  map: 'assets/ui/map-ch6.svg',
+  /** The Cartagena map: every pin and paper tag is painted in. */
+  map: 'assets/ui/map-ch6.webp',
 
   locations: [
-    { id: 'hotel', name: 'Hotel Bóvedas', scene: 'hotel', x: 760, y: 300, pin: '#c0392b', tag: TAG(210),
+    { id: 'hotel', name: 'Hotel Bóvedas', scene: 'hotel', x: 230, y: 255,
       blurb: 'The walled city · your room', open: () => true },
-    { id: 'casa', name: 'Casa Marisol', scene: 'casa', x: 520, y: 250, pin: '#8e44ad', tag: TAG(200),
-      statusX: -330, statusY: -84, blurb: "The Marisols' old house", closedText: 'Sealed at night. Police tape and a padlock.', open: (g, t) => t <= 2 },
-    { id: 'police', name: 'Police HQ', scene: 'police', x: 900, y: 190, pin: '#2c3e50', tag: TAG(170), statusY: -84,
+    { id: 'casa', name: 'Casa Marisol', scene: 'casa', x: 717, y: 197,
+      blurb: "The Marisols' old house", closedText: 'Sealed at night. Police tape and a padlock.', open: (g, t) => t <= 2 },
+    { id: 'police', name: 'Police HQ', scene: 'police', x: 781, y: 425,
       blurb: 'Captain Ortega · the holding cells', closedText: 'Ortega sees visitors afternoons and evenings', open: (g, t) => t === 1 || t === 2 },
-    { id: 'walls', name: 'San Ignacio', scene: 'walls', x: 400, y: 470, pin: '#7d5a30', tag: TAG(180), statusX: -300, statusY: 50,
+    { id: 'walls', name: 'San Ignacio', scene: 'walls', x: 1248, y: 548, statusX: -300,
       blurb: 'The city walls · over the sea',
       closedText: (g) => (setUp(g) ? 'Evening or night.' : 'Evenings. At night only once everything is set.'),
       open: (g, t) => t === 2 || (t === 3 && setUp(g)) },
-    { id: 'plaza', name: 'Plaza de la Trinidad', scene: 'plaza', x: 1080, y: 560, pin: '#27ae60', tag: TAG(270),
+    { id: 'plaza', name: 'Plaza de la Trinidad', scene: 'plaza', x: 1176, y: 320, statusX: -120,
       blurb: 'Getsemaní · Doña Inés', closedText: 'Inés packs up her cart at night', open: (g, t) => t <= 2 },
-    { id: 'docks', name: 'Muelle de los Pegasos', scene: 'docks', x: 1150, y: 770, pin: '#2e86c1', tag: TAG(290), statusX: -400, statusY: -84,
+    { id: 'docks', name: 'Muelle de los Pegasos', scene: 'docks', x: 195, y: 532,
       blurb: 'The fishing docks · El Mudo', closedText: 'The boats go out at night. El Mudo goes with them.', open: (g, t) => t <= 2 },
   ],
 

@@ -238,6 +238,20 @@ export const CHARACTERS = {
       "h": 1239
     }
   },
+  "ines": {
+    "portraits": {
+      "sad": "assets/characters/ines/portrait-sad.webp",
+      "sharp": "assets/characters/ines/portrait-sharp.webp",
+      "surprised": "assets/characters/ines/portrait-surprised.webp",
+      "warm": "assets/characters/ines/portrait-warm.webp",
+      "default": "assets/characters/ines/portrait.webp"
+    },
+    "stand": {
+      "src": "assets/characters/ines/stand.webp",
+      "w": 508,
+      "h": 1528
+    }
+  },
   "mendoza": {
     "portraits": {
       "angry": "assets/characters/mendoza/portrait-angry.webp",
@@ -339,6 +353,20 @@ export const CHARACTERS = {
       "h": 901
     }
   },
+  "mudo": {
+    "portraits": {
+      "neutral": "assets/characters/mudo/portrait-neutral.webp",
+      "sad": "assets/characters/mudo/portrait-sad.webp",
+      "speaking": "assets/characters/mudo/portrait-speaking.webp",
+      "wary": "assets/characters/mudo/portrait-wary.webp",
+      "default": "assets/characters/mudo/portrait.webp"
+    },
+    "stand": {
+      "src": "assets/characters/mudo/stand.webp",
+      "w": 431,
+      "h": 1521
+    }
+  },
   "nico": {
     "portraits": {
       "angry": "assets/characters/nico/portrait-angry.webp",
@@ -413,6 +441,21 @@ export const CHARACTERS = {
       "h": 709
     }
   },
+  "ortega": {
+    "portraits": {
+      "angry": "assets/characters/ortega/portrait-angry.webp",
+      "cornered": "assets/characters/ortega/portrait-cornered.webp",
+      "neutral": "assets/characters/ortega/portrait-neutral.webp",
+      "smiling": "assets/characters/ortega/portrait-smiling.webp",
+      "surprised": "assets/characters/ortega/portrait-surprised.webp",
+      "default": "assets/characters/ortega/portrait.webp"
+    },
+    "stand": {
+      "src": "assets/characters/ortega/stand.webp",
+      "w": 446,
+      "h": 1483
+    }
+  },
   "peaches": {
     "portraits": {
       "angry": "assets/characters/peaches/portrait-angry.webp",
@@ -453,6 +496,13 @@ export const CHARACTERS = {
         "h": 485
       }
     ],
+    "poses": {
+      "hat": {
+        "src": "assets/characters/peaches/hat.webp",
+        "w": 470,
+        "h": 1515
+      }
+    },
     "stand": {
       "src": "assets/characters/peaches/stand.webp",
       "w": 201,

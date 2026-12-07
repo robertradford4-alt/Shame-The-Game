@@ -18,6 +18,8 @@ export const CAST = {
   mendozaSeated: 'mendoza',
   // Chapter 6: El Mudo speaks in the finale as Tomás (same art)
   tomas: 'mudo',
+  // Chapter 6: Peaches in her toucan sun hat
+  peachesHat: 'peaches',
 };
 
 /**
@@ -31,6 +33,7 @@ const PLACE = {
   miller: { pose: 'seated', scale: 1, dx: 0, dy: 0 },
   mendozaSeated: { pose: 'seated', scale: 1, dx: 0, dy: 0 },
   deaconTee: { pose: 'peaches', scale: 1, dx: 0, dy: 0 },
+  peachesHat: { pose: 'hat', scale: 1, dx: 0, dy: 0 },
   // Lorraine's art is full-body now; she stands on her mark behind the bar and the bar hides her legs.
 };
 

@@ -24,7 +24,9 @@ export function openDialogue(g, id) {
   }
   cur = { g, conv, id };
   if (conv.composure && g.s.composure[id] == null) g.s.composure[id] = conv.composure;
-  if (conv.composure) music.set('dialogue', 'interrogation');   // anyone with a composure meter is being interrogated
+  // anyone with a composure meter is being interrogated, unless the conversation names its own music (null = none)
+  const dm = 'music' in conv ? conv.music : conv.composure ? 'interrogation' : null;
+  if (dm) music.set('dialogue', dm);
   const root = $('#dialogue');
   root.innerHTML = '';
   root.append(
@@ -141,7 +143,7 @@ function showLine(who, text, authored) {
     $('.dlg-more').textContent = '';
     const textEl = $('.dlg-text');
     textEl.className = 'dlg-text' + (isShame ? ' shame' : '') + (SLATE.has(who) ? ' slate' : '');
-    if (SLATE.has(who)) voice.stop(); else voice.say(who, text);
+    if (SLATE.has(who)) { voice.stop(); sfx.play('chalk'); } else voice.say(who, text);
     const full = rich(text);
     const plain = fmt(text).replace(/\*/g, '');
     g.log(who, plain);

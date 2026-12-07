@@ -523,6 +523,7 @@ export const CONVERSATIONS = {
   ortegaFinal: {
     who: 'ortega',
     composure: 4,
+    music: null,   // "Thirteen Pelicans" is still building from the wall cutscene
     wrongPresent: 'Paper, Mr. Shame. You Americans love paper. In Cartagena, paper blows into the sea.',
     start: 'intro',
     nodes: {

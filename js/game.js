@@ -89,7 +89,7 @@ export const g = {
     if (!g.s || g.s.status !== 'playing') return;
     const a = g.case.audio.scenes[g.s.scene];
     music.set('title', null);
-    music.set('scene', a ? a.music : null);
+    music.set('scene', a ? (typeof a.music === 'function' ? a.music(g) : a.music) : null);
     music.set('heat', g.s.heat >= g.case.audio.heatMusicAt ? 'high-heat' : null);
     music.ambience(a ? (g.s.time >= 2 ? a.night : a.day) : null);
   },

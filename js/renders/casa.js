@@ -1,14 +1,14 @@
-// Casa Marisol, the courtyard (Chapter 6). Drawn stand-in until the painted scene arrives.
+// Casa Marisol, the courtyard (Chapter 6). Painted day and moonlight.
 export default {
-  layers: { day: { back: 'assets/scenes/casa/day.svg' }, night: { back: 'assets/scenes/casa/night.svg' } },
+  layers: { day: { back: 'assets/scenes/casa/day.webp' }, night: { back: 'assets/scenes/casa/night.webp' } },
   hotspots: {
-    exit: { x: 0, y: 430, w: 150, h: 400 },
-    study: { x: 170, y: 140, w: 200, h: 240 },
-    angela: { x: 700, y: 140, w: 200, h: 240 },
-    tomas: { x: 1180, y: 140, w: 200, h: 240 },
-    tile: { x: 1280, y: 236, w: 60, h: 60 },
-    fountain: { x: 630, y: 490, w: 340, h: 190 },
-    grate: { x: 690, y: 712, w: 220, h: 72 },
+    exit: { x: 10, y: 330, w: 170, h: 390 },
+    study: { x: 400, y: 60, w: 300, h: 215 },
+    angela: { x: 830, y: 60, w: 300, h: 215 },
+    tomas: { x: 1240, y: 60, w: 290, h: 225 },
+    tile: { x: 1292, y: 288, w: 80, h: 40 },
+    fountain: { x: 30, y: 555, w: 620, h: 330 },
+    grate: { x: 860, y: 770, w: 290, h: 80 },
   },
-  marks: { angela: { x: 690, y: 690, height: 360 }, ortega: { x: 980, y: 760, height: 420 } },
+  marks: { angela: { x: 720, y: 800, height: 400 }, ortega: { x: 1250, y: 820, height: 440 } },
 };
