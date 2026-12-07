@@ -16,8 +16,8 @@ export const AUDIO = {
     opening: 'the-escape',
     rodeo: 'mendoza-theme',
     closing: 'happy-ending',
-    lose_burned: 'mendoza-theme',
-    lose_deadline: 'mendoza-theme',
+    lose_burned: 'case-closed-wrong',
+    lose_deadline: 'case-closed-wrong',
   },
   heatMusicAt: 6,
 };

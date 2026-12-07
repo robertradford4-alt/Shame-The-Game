@@ -12,7 +12,7 @@ export const AUDIO = {
   cutscenes: {
     opening: 'angela-theme',
     closing: 'mendoza-theme',
-    lose_burned: 'mendoza-theme',
+    lose_burned: 'case-closed-wrong',
   },
   heatMusicAt: 6,
 };

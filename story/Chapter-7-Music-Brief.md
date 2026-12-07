@@ -1,6 +1,6 @@
 # New music to make
 
-These are the places where the game plays a track that was written for somewhere else. Each new track replaces a borrowed one, and installing it is a one-line change in that chapter's `js/caseN/audio.js`. Start with "Must have" and stop wherever you like: anything not made keeps its current track.
+All ten tracks below are made and installed (December 2026). This list stays as the record of where each one plays and what it was written to do.
 
 ## The rules for every track
 - **Format:** WAV (or OGG) at 44.1 or 48 kHz, stereo, named exactly as in the tables, e.g. `booth-six.wav`.
@@ -17,14 +17,14 @@ These are the places where the game plays a track that was written for somewhere
 | `the-pelican-grill` | The Pelican Grill, Miller's diner (Ch2, 3, 4, 5, 7) | `office-investigation` | Easygoing and worn. Jukebox shuffle: brushed drums, round bass, Wurlitzer or Hammond organ, a lazy sax. Coffee refills and a cop who's seen everything. | 90–100 BPM |
 | `the-castle` | Wayman's laundromat and darkroom (Ch5, 7) | `the-hideout` | Quirky and conspiratorial. Bouncy synth bass, clicky drum machine, radio-blip and scanner-like synth accents, a hint of dub echo. Paranoid genius, fun, not scary. | 100–110 BPM |
 
-## Should have: Chapter 7 story moments
+## Should have: Chapter 7 story moments (all three installed, December 2026)
 | File | Where it plays | Replaces | Mood and instruments | Tempo |
 |---|---|---|---|---|
 | `the-offer` | Ch7 opening: Silk at LAX, then Voss sliding the $250,000 check across his desk | `mendoza-theme` | Smooth and menacing. Starts like an expensive lounge track (Rhodes, soft sax), then a low synth note creeps in under it when Voss says "how many friends a lawyer makes in thirty years". | 80–90 BPM |
 | `one-sentence-too-many` | Ch7 reveal on the roof: Tomás speaks, Voss slips, Shame shows the wire, Miller arrests Voss | `the-exchange` | Tension that turns. Sparse pulses and held strings while Tomás talks, a hard stop for "...You should have hit the rocks", then a confident drum-and-bass groove for the wire and the arrest. Hands off to `happy-ending` at the rail. | 90 → 110 BPM |
 | `case-closed-wrong` | Every game over in every chapter (losses all play `mendoza-theme` now) | `mendoza-theme` | Short and deflated. A slow, bluesy descending line on sax or guitar over a fading pad. Not villain music: the feeling of the case slipping away. 30–60 seconds is enough. | 60–70 BPM |
 
-## Nice to have: earlier chapters
+## Nice to have: earlier chapters (all four installed, December 2026)
 | File | Where it plays | Replaces | Mood and instruments | Tempo |
 |---|---|---|---|---|
 | `the-stairwell` | Ch1 Belcourt service stairwell, where Marcus Bell died | `office-investigation` | Hushed crime scene. Echoing electric piano, a heartbeat-like kick, a distant synth drone. | 70 BPM |
