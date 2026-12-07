@@ -1,6 +1,6 @@
 // @ts-check
 // Chapter 5 scenes. Hotspot rectangles are in the 1600x900 art space; Ctrl+Shift+D outlines them.
-// The Bell house and the ballfield are drawn stand-ins until painted art arrives. Script: story/Chapter-5-Script.md.
+// Script: story/Chapter-5-Script.md.
 import { rendered, spot, RENDERS } from '../art/rendered.js';
 import { PEOPLE_FIG as FIG } from '../art/kit.js';
 import { sfx } from '../audio.js';

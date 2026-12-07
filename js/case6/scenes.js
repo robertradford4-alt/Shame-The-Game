@@ -1,6 +1,6 @@
 // @ts-check
 // Chapter 6 scenes (Cartagena). Hotspot rectangles are in the 1600x900 art space; Ctrl+Shift+D outlines them.
-// All six places are drawn stand-ins until painted art arrives. Script: story/Chapter-6-Script.md.
+// Script: story/Chapter-6-Script.md.
 import { rendered, spot, RENDERS } from '../art/rendered.js';
 import { PEOPLE_FIG as FIG } from '../art/kit.js';
 import { sfx } from '../audio.js';

@@ -1,6 +1,6 @@
 // @ts-check
 // Chapter 4 sound. The hideout, the exchange and the closing have their own music; the laundromat and the
-// jeweler after hours have their own room sound. The other rooms reuse Chapters 1 to 3.
+// jeweler after hours have their own room sound. The other rooms reuse earlier chapters.
 
 export const AUDIO = {
   scenes: {

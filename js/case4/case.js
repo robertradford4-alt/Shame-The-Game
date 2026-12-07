@@ -17,7 +17,7 @@ export const CASE = {
   firstBark: "Three days. Twelve stones. One assistant. Let's go to work. *({wayman}'s rig is the computer this time. The wall of string is the board.)*",
   computerIntro: "CASTLE-NET v0.9 (three satellites and a man in Ohio)\n\n{wayman}: Every search takes a while. Ohio is slow. Pick smart.",
   computerTitle: "{wayman}'s rig",
-  nextText: 'The Marisol stones are done. {peaches} is home, {mendoza} is in a cell, and {angela} is somewhere with your good coat. More cases are coming.',
+  nextText: 'The Marisol stones are done. {peaches} is home, {mendoza} is in a cell, and {angela} is somewhere with your good coat. Next: Chapter 5, "The Twelfth Stone." One stone is still missing, and it\'s closer than you think.',
 
   /** Monday morning, the day after the rooftop run. The hideout is home this chapter. */
   start: { scene: 'hideout', money: 1500, heat: 3, time: 0, clues: ['C_marisol', 'C_faro'] },

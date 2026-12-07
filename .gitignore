@@ -14,3 +14,7 @@ __pycache__/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Built web version (python tools/build_web.py)
+dist/
+_site/
