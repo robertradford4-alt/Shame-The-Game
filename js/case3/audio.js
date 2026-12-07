@@ -7,7 +7,7 @@
 export const AUDIO = {
   scenes: {
     office: { music: 'office-investigation', day: 'office-day', night: 'office-night' },
-    grill: { music: 'office-investigation', day: 'pelican-grill', night: 'pelican-grill' },
+    grill: { music: 'the-pelican-grill', day: 'pelican-grill', night: 'pelican-grill' },
     peaches: { music: 'peaches-piano', day: 'peaches-bar', night: 'peaches-bar' },
     alley: { music: 'waymans-spot', day: 'alley-night', night: 'alley-night' },
     mirage: { music: 'club-mirage', day: 'club-mirage-back', night: 'club-mirage-back' },

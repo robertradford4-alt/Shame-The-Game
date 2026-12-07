@@ -5,11 +5,11 @@
 export const AUDIO = {
   scenes: {
     office: { music: 'office-investigation', day: 'office-day', night: 'office-night' },
-    grill: { music: 'office-investigation', day: 'pelican-grill', night: 'pelican-grill' },
+    grill: { music: 'the-pelican-grill', day: 'pelican-grill', night: 'pelican-grill' },
     bell: { music: 'the-twelfth-stone', day: 'bell-house-day', night: 'bell-house-night' },
     valentin: { music: 'valentin-and-co', day: 'valentin-and-co-day', night: 'valentin-and-co-night' },
     peaches: { music: 'peaches-piano', day: 'peaches-bar', night: 'peaches-bar' },
-    laundromat: { music: 'the-hideout', day: 'laundromat', night: 'laundromat' },
+    laundromat: { music: 'the-castle', day: 'laundromat', night: 'laundromat' },
     field: { music: 'the-twelfth-stone', day: 'ballfield-night', night: 'ballfield-night' },
   },
   cutscenes: {

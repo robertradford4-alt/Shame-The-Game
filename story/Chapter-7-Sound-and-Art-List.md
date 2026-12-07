@@ -20,9 +20,9 @@ Map: `assets/ui/map-ch7.webp`, with every pin and tag painted in. The map window
 `lax`, `voss-office`, `roof-arrival`, `tomas-speaks`, `wire`, `arrest`, `rail` and `pelican` are all painted. The second roof panel (Silk bringing Tomás and Angela in) and the office and loss panels use the painted rooms with figures placed in them.
 
 ## Music
-- **New:** `voss-theme` plays on the roof, in the roof cutscene, under the final conversation with Voss, and in the "walked" loss. `closing-credits` plays on the last panel, "The End".
+- **New:** `booth-six` (the jail), `the-pelican-grill` (the Grill, also in Chapters 2 to 5) and `the-castle` (the laundromat, also in Chapter 5). `voss-theme` plays on the roof, in the roof cutscene, under the final conversation with Voss, and in the "walked" loss. `closing-credits` plays on the last panel, "The End".
 - **Borrowed:**
-  - Rooms: the office and the Grill use `office-investigation`, Peaches uses `peaches-piano`, the jail `interrogation`, the Bell house `the-twelfth-stone`, Valentin `valentin-and-co`, the laundromat `the-hideout`, the lobby `belcourt`.
+  - Rooms: the office uses `office-investigation`, Peaches uses `peaches-piano`, the Bell house `the-twelfth-stone`, Valentin `valentin-and-co`, the lobby `belcourt`.
   - New tracks to replace borrowed ones are listed in [Chapter-7-Music-Brief.md](Chapter-7-Music-Brief.md).
   - Cutscenes: `mendoza-theme` (the opening and three losses), `the-exchange` (the reveal), `happy-ending` (from the rail into the closing).
 

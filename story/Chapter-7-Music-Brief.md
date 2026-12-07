@@ -10,7 +10,7 @@ These are the places where the game plays a track that was written for somewhere
 - **Sound of the series:** 80s Los Angeles detective (synth bass, drum machine, electric piano, sax or guitar as colour), each track with its own instrument or twist.
 - **Room sound is separate:** buzzers, dryers, crowds and traffic are already in the ambience files. Leave them out of the music.
 
-## Must have: Chapter 7 rooms
+## Must have: Chapter 7 rooms (all three installed, December 2026)
 | File | Where it plays | Replaces | Mood and instruments | Tempo |
 |---|---|---|---|---|
 | `booth-six` | Ch7 jail visiting room, Mendoza behind the glass | `interrogation` | Cold and patient. Low synth pad, slow dry drum machine, a muted electric piano figure that keeps circling, one clock-like tick: twenty minutes a visit. Mendoza is in control even in a cell, so not sad. | 70–80 BPM |
