@@ -16,6 +16,9 @@ export function openMap(g) {
 
   const wrap = h('div', { style: { position: 'absolute', inset: '0' }, html: mapArt(g.case.map) });
   const svg = wrap.querySelector('svg');
+  // fit the whole map in the panel (it is wider than 16:9), so pins and tags near the edges aren't cropped
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+  svg.style.overflow = 'visible';
   const NS = 'http://www.w3.org/2000/svg';
 
   // loc.x / loc.y is the head of the painted pin; its paper tag sits to the right

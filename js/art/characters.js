@@ -685,7 +685,16 @@ export const CHARACTERS = {
   },
   "voss": {
     "portraits": {
+      "amused": "assets/characters/voss/portrait-amused.webp",
+      "angry": "assets/characters/voss/portrait-angry.webp",
+      "cold": "assets/characters/voss/portrait-cold.webp",
+      "cornered": "assets/characters/voss/portrait-cornered.webp",
       "default": "assets/characters/voss/portrait.webp"
+    },
+    "stand": {
+      "src": "assets/characters/voss/stand.webp",
+      "w": 468,
+      "h": 1521
     }
   },
   "wayman": {

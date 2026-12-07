@@ -1,10 +1,12 @@
 // @ts-check
 // Chapter 7 cutscenes. Each returns panels:
 // { art, caption?, music?, sounds?, stings?, silence?, stopStings?, lines: [speaker, text][] }.
-// Panels are drawn stand-ins and the painted rooms until painted panels arrive (story/Chapter-7-Script.md lists them).
+// Painted panels live in assets/scenes/case7/; office and loss panels use the painted rooms.
 import { renderedPanel } from '../art/rendered.js';
-import { PEOPLE_FIG as FIG, VB, skyline } from '../art/kit.js';
-import { ROOF_MARKS } from './scenes.js';
+import { PEOPLE_FIG as FIG } from '../art/kit.js';
+
+/** A painted Chapter 7 panel. */
+const painted = (name) => `<img src="assets/scenes/case7/${name}.webp" alt="" draggable="false">`;
 
 const office = (t) => renderedPanel('office', t, { figures: [['peaches', FIG.peaches]] });
 const tossed = (t) => renderedPanel('officeTossed', t, { figures: [['peaches', FIG.peaches]] });
@@ -13,64 +15,6 @@ const VOSS = ['voss', FIG.voss];
 const TOMAS = ['tomas', FIG.mudo];
 const ANGELA = ['angela', FIG.angela];
 const SILK = ['silk', FIG.thug];
-
-/** LAX arrivals: Silk at the bottom of the escalator with a sign. */
-function laxPanel() {
-  return `<svg ${VB}>
-    <rect width="1600" height="900" fill="#d9dccf"/>
-    <rect y="0" width="1600" height="120" fill="#a9ada2"/>
-    ${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<rect x="${i * 210 + 30}" y="30" width="150" height="40" fill="#f6f4e8" opacity="0.9"/>`).join('')}
-    <polygon points="980,120 1340,120 1560,760 1180,760" fill="#7d8178"/>
-    ${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => `<line x1="${990 + i * 20}" y1="${130 + i * 62}" x2="${1340 + i * 22}" y2="${130 + i * 62}" stroke="#5b5f57" stroke-width="5"/>`).join('')}
-    <rect x="0" y="600" width="1600" height="300" fill="#b8b4a4"/>
-    <rect x="80" y="160" width="520" height="90" fill="#1d2a44"/><text x="340" y="220" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="44" fill="#ffd34d">ARRIVALS · BAGGAGE 4</text>
-    <rect x="120" y="560" width="700" height="60" rx="30" fill="#3a3a3a"/><rect x="140" y="540" width="660" height="30" rx="15" fill="#55585a"/>
-    <g transform="translate(860 380)">
-      <rect x="-40" y="-70" width="80" height="80" rx="40" fill="#a87a55"/>
-      <rect x="-70" y="10" width="140" height="300" fill="#8d9094"/>
-      <rect x="-60" y="310" width="50" height="190" fill="#7b7e82"/><rect x="10" y="310" width="50" height="190" fill="#7b7e82"/>
-      <rect x="-150" y="90" width="300" height="110" fill="#fbfaf4" stroke="#222" stroke-width="4"/>
-      <text x="0" y="165" text-anchor="middle" font-family="Arial Black, Arial" font-size="48" fill="#111">MR. SHAME</text>
-    </g>
-  </svg>`;
-}
-
-/** Voss's office at night: glass, the city, moving boxes, a check on an empty desk. */
-function vossOfficePanel() {
-  return `<svg ${VB}>
-    <rect width="1600" height="900" fill="#0a0d16"/>
-    <rect x="0" y="0" width="1600" height="620" fill="#0f1730"/>
-    ${skyline(0, 300, 1600, 320, 3, 7)}
-    ${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${i * 270}" y="0" width="12" height="620" fill="#1b1f28"/>`).join('')}
-    <rect x="0" y="610" width="1600" height="290" fill="#1a1612"/>
-    ${[[60, 520], [180, 540], [100, 430], [1380, 520], [1480, 540]].map(([x, y]) => `<rect x="${x}" y="${y}" width="120" height="100" fill="#8a6a44" stroke="#5a4528" stroke-width="3"/><rect x="${x + 30}" y="${y + 35}" width="60" height="18" fill="#efe4cf"/>`).join('')}
-    <rect x="460" y="600" width="680" height="40" fill="#2a1d14"/><rect x="480" y="640" width="640" height="200" fill="#20160f"/>
-    <rect x="720" y="585" width="190" height="22" fill="#e9e2c6" transform="rotate(-4 815 596)"/>
-    <rect x="950" y="590" width="90" height="8" fill="#111"/><circle cx="1040" cy="594" r="5" fill="#c9a24a"/>
-    <text x="815" y="602" text-anchor="middle" font-family="Courier New, monospace" font-size="13" fill="#333" transform="rotate(-4 815 596)">$250,000.00</text>
-  </svg>`;
-}
-
-/** The pelican on Peaches' desk, next to the yogurt: the last picture in the game. */
-function pelicanPanel() {
-  return `<svg ${VB}>
-    <rect width="1600" height="900" fill="#2a1d14"/>
-    <rect x="0" y="560" width="1600" height="340" fill="#5a3a22"/>
-    <rect x="0" y="560" width="1600" height="12" fill="#7a5232"/>
-    <g transform="translate(700 560)">
-      <ellipse cx="0" cy="-10" rx="120" ry="16" fill="#000" opacity="0.35"/>
-      <rect x="-60" y="-40" width="120" height="30" rx="6" fill="#a0784a"/>
-      <path d="M-50 -40 C -60 -140, 20 -170, 40 -120 C 60 -150, 110 -160, 120 -150 L 60 -120 C 70 -90, 40 -60, 0 -40 Z" fill="#c8945a" stroke="#7a5232" stroke-width="4"/>
-      <circle cx="35" cy="-128" r="5" fill="#2a1d14"/><line x1="70" y1="-138" x2="78" y2="-128" stroke="#2a1d14" stroke-width="4"/>
-    </g>
-    <g transform="translate(1000 560)">
-      <rect x="-50" y="-140" width="100" height="140" rx="10" fill="#f3e6ea"/><rect x="-50" y="-140" width="100" height="40" rx="10" fill="#e88aa6"/>
-      <text x="0" y="-60" text-anchor="middle" font-family="Georgia" font-size="20" fill="#b03a5e">straw.</text>
-      <rect x="20" y="-180" width="8" height="70" fill="#c0c0c0" transform="rotate(12 24 -145)"/>
-    </g>
-    <rect x="1250" y="430" width="200" height="140" rx="14" fill="#141414"/><circle cx="1350" cy="490" r="40" fill="#2c2c2c"/>
-  </svg>`;
-}
 
 const BANTER = [
   [
@@ -89,7 +33,7 @@ const BANTER = [
 export const CUTSCENES = {
   opening: () => [
     {
-      art: laxPanel(),
+      art: painted('lax'),
       caption: 'Chapter 7 · Closing Argument',
       lines: [
         ['narr', '*Four of us came off Flight 914. One of them had been dead for twelve years. One of them was wanted by Interpol. One of them was wearing a toucan.*'],
@@ -104,7 +48,7 @@ export const CUTSCENES = {
       ],
     },
     {
-      art: vossOfficePanel(),
+      art: painted('voss-office'),
       caption: 'Voss & Associates · 9440 Wilshire',
       lines: [
         ['narr', '*The top floor. Glass on three sides, the city lit up below, moving boxes against the wall. Harlan Voss behind a desk with nothing on it but a fountain pen and a check.*'],
@@ -157,8 +101,9 @@ export const CUTSCENES = {
   /** Midnight on the Belcourt roof: the party is over. */
   roof: () => [
     {
-      art: roof([VOSS]),
+      art: painted('roof-arrival'),
       caption: 'Hotel Belcourt · The roof · Midnight',
+      sounds: { 0: 'elevator-ding', 1: 'champagne-cork' },
       lines: [
         ['narr', '*Midnight on the Belcourt. This is where it started: a man on the stairs, a woman in 1114, a diamond nobody could find.*'],
         ['narr', '*Six weeks and two countries later, the man who started it is standing twenty floors above the stairs, drinking champagne.*'],
@@ -176,7 +121,7 @@ export const CUTSCENES = {
   /** Tomás speaks, Voss says one sentence too many, and Miller comes up the slow elevator. */
   reveal: () => [
     {
-      art: roof([VOSS, ['tomas', FIG.mudo, { ...ROOF_MARKS.tomas, x: 1040 }], ANGELA, SILK]),
+      art: painted('tomas-speaks'),
       lines: [
         ['narr', "*He's shaking, but his voice is steady. The rasp is a little smoother than it was in Cartagena.*"],
         ['tomas', '"If the boy talks, the girl is next." You said it in English. So Rafael and {mendoza} wouldn\'t understand.', 'speaking'],
@@ -186,7 +131,8 @@ export const CUTSCENES = {
       ],
     },
     {
-      art: roof([VOSS, ['tomas', FIG.mudo, { ...ROOF_MARKS.tomas, x: 1040 }], ANGELA, SILK]),
+      art: painted('wire'),
+      sounds: { 0: 'wire-tape' },
       lines: [
         ['narr', '*Nobody moves. Then I unbutton the red vest and show him the wire.*'],
         ['shame', "That's the sentence."],
@@ -195,7 +141,7 @@ export const CUTSCENES = {
       ],
     },
     {
-      art: roof([VOSS, ['miller', FIG.miller, { x: 1560, y: 780, height: 440 }], TOMAS, ANGELA]),
+      art: painted('arrest'),
       sounds: { 0: 'door-close' },
       lines: [
         ['narr', '*The service door opens again. Miller, four uniforms, and the captain who plays golf, looking like he\'d rather be anywhere else.*'],
@@ -207,7 +153,7 @@ export const CUTSCENES = {
       ],
     },
     {
-      art: roof([['tomas', FIG.mudo, { x: 820, y: 620, height: 380 }], ['angela', FIG.angela, { x: 960, y: 640, height: 380 }]]),
+      art: painted('rail'),
       music: 'happy-ending',
       lines: [
         ['narr', "*They take him down in the slow elevator. {angela} doesn't watch him go. She's watching her brother, who has walked to the rail and is looking out at the lights.*"],
@@ -263,7 +209,7 @@ export const CUTSCENES = {
       ],
     },
     {
-      art: pelicanPanel(),
+      art: painted('pelican'),
       lines: [
         ['narr', '*She kisses me on the cheek, leaves a lipstick mark, and goes. Tomás stops in the doorway and sets something on {peaches}\' desk: a small wooden pelican, the paint still fresh. A notch in the beak.*'],
         ['tomas', 'For the one who stays by the phone.', 'speaking'],
@@ -273,6 +219,7 @@ export const CUTSCENES = {
     {
       art: office(0),
       caption: 'The End · Shame: Beverly Hills Heat',
+      music: 'closing-credits',
       sounds: { 0: 'phone-ring' },
       lines: [
         ['narr', '*They\'re gone. {peaches} puts the pelican next to her yogurt. The office is quiet. Then the phone rings.*'],

@@ -2,7 +2,7 @@
 
 The title screen shows the art for the chapter in your saved game, or Chapter 1 if there's no save. Hovering a chapter button crossfades to that chapter's art. Moving off the menu fades back. The results and game-over screens show the chapter's art faded behind them.
 
-Any chapter without its own art keeps using the current `assets/ui/title.webp`, so these can arrive one at a time.
+All seven are in (December 2026). A chapter without its own art would fall back to `assets/ui/title.webp`.
 
 ## The rules for every title image
 - **File:** `assets/ui/title-ch<N>.webp`, at 1672x941 (or 1600x900), the same as `title.webp`.

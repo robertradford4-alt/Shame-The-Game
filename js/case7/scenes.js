@@ -1,6 +1,6 @@
 // @ts-check
 // Chapter 7 scenes. Hotspot rectangles are in the 1600x900 art space; Ctrl+Shift+D outlines them.
-// The jail and the Belcourt roof are drawn stand-ins until painted art arrives. Script: story/Chapter-7-Script.md.
+// Script: story/Chapter-7-Script.md.
 import { rendered, spot, RENDERS } from '../art/rendered.js';
 import { PEOPLE_FIG as FIG } from '../art/kit.js';
 import { sfx } from '../audio.js';
@@ -176,7 +176,9 @@ export const SCENES = {
         do: (g) => g.bark('Twenty minutes a visit. In here, time is the only thing they hand out fair.') },
       { id: 'sign', ...spot('jail', 'sign', { x: 150, y: 140, w: 260, h: 150 }), kind: 'look', label: 'Sign',
         do: (g) => g.bark('"No physical contact." The glass takes care of that.') },
-      { id: 'exit', ...spot('jail', 'exit', { x: 0, y: 120, w: 300, h: 520 }), kind: 'go', label: 'Leave', do: (g) => g.travel() },
+      { id: 'window', ...spot('jail', 'window', { x: 80, y: 40, w: 220, h: 450 }), kind: 'look', label: 'Window',
+        do: (g) => g.bark('Palm trees through the bars. Somebody planted them so the view would look like Los Angeles. It does.') },
+      { id: 'exit', ...spot('jail', 'exit', { x: 0, y: 720, w: 1600, h: 180 }), kind: 'go', label: 'Leave', do: (g) => g.travel() },
     ],
     onEnter: (g) => {
       sfx.play('door-close');
@@ -229,13 +231,15 @@ export const SCENES = {
       ['tomas', FIG.mudo], ['angela', FIG.angela], ['silk', FIG.thug],
     ] }),
     hotspots: [
-      { id: 'voss', x: 760, y: 220, w: 130, h: 390, kind: 'talk', label: 'Harlan Voss', if: (g) => g.s.status === 'playing', do: (g) => g.talk('vossFinal') },
-      { id: 'lion', ...spot('roof', 'lion', { x: 110, y: 420, w: 250, h: 330 }), kind: 'look', label: 'Ice sculpture',
+      { id: 'voss', x: ROOF_MARKS.voss.x - 80, y: ROOF_MARKS.voss.y - ROOF_MARKS.voss.height, w: 160, h: ROOF_MARKS.voss.height, kind: 'talk', label: 'Harlan Voss', if: (g) => g.s.status === 'playing', do: (g) => g.talk('vossFinal') },
+      { id: 'lion', ...spot('roof', 'lion', { x: 0, y: 150, w: 340, h: 460 }), kind: 'look', label: 'Ice sculpture',
         do: (g) => g.bark('A lion holding a key, in ice. Melting. Nobody told him that\'s what ice does.') },
-      { id: 'pool', ...spot('roof', 'pool', { x: 380, y: 620, w: 840, h: 210 }), kind: 'look', label: 'The pool', do: (g) => g.bark('Lit up blue. A champagne cork floating in it. Somebody\'s going to have to fish that out. Somebody always does.') },
-      { id: 'quartet', ...spot('roof', 'quartet', { x: 400, y: 540, w: 200, h: 130 }), kind: 'look', label: 'Empty chairs', do: (g) => g.bark('The quartet packed up and left. They knew when the party was over.') },
-      { id: 'city', ...spot('roof', 'city', { x: 0, y: 300, w: 1600, h: 180 }), kind: 'look', label: 'Beverly Hills', do: (g) => g.bark('Twenty floors down, the stairs where it started. From up here you can\'t see them. That\'s the point of a roof.') },
-      { id: 'service', ...spot('roof', 'service', { x: 1420, y: 330, w: 170, h: 300 }), kind: 'look', label: 'Service door', do: (g) => g.bark('The service door. Silk is standing in front of it, looking at the floor.') },
+      { id: 'pool', ...spot('roof', 'pool', { x: 280, y: 470, w: 420, h: 110 }), kind: 'look', label: 'The pool', do: (g) => g.bark('Lit up blue. A champagne cork floating in it. Somebody\'s going to have to fish that out. Somebody always does.') },
+      { id: 'quartet', ...spot('roof', 'quartet', { x: 480, y: 490, w: 250, h: 240 }), kind: 'look', label: 'Empty chairs', do: (g) => g.bark('The quartet packed up and left. They knew when the party was over.') },
+      { id: 'city', ...spot('roof', 'city', { x: 600, y: 290, w: 660, h: 90 }), kind: 'look', label: 'Beverly Hills', do: (g) => g.bark('Twenty floors down, the stairs where it started. From up here you can\'t see them. That\'s the point of a roof.') },
+      { id: 'cart', ...spot('roof', 'cart', { x: 1255, y: 405, w: 130, h: 225 }), kind: 'look', label: 'Champagne cart',
+        do: (g) => { sfx.play('champagne-cork'); g.bark('One bottle left in the bucket. I opened it. Somebody should drink to this, and it isn\'t going to be Voss.'); } },
+      { id: 'service', ...spot('roof', 'service', { x: 1425, y: 185, w: 175, h: 490 }), kind: 'look', label: 'Service door', do: (g) => g.bark('The service door. Silk is standing in front of it, looking at the floor.') },
     ],
   },
 };

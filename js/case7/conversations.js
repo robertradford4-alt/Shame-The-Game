@@ -688,6 +688,7 @@ export const CONVERSATIONS = {
   // ---------------------------------------------------------------- Voss on the roof, at midnight (finale)
   vossFinal: {
     who: 'voss',
+    music: 'voss-theme',   // the quartet theme carries on under the cross-examination
     composure: 5,
     wrongPresent: 'Objection, Mr. Shame. Relevance. I\'ve been doing this for thirty years.',
     start: 'intro',
