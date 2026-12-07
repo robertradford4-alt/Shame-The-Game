@@ -272,6 +272,8 @@ button { font: inherit; color: inherit; }
   background: #0a0807; text-align: center; }
 .screen-full .bg { position: absolute; inset: 0; opacity: 0.55; }
 .screen-full .bg svg, .screen-full .bg img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.screen-full .bg img { position: absolute; inset: 0; transition: opacity 0.5s ease; }
+.screen-full .bg img.fading { opacity: 0; }
 .screen-full:not(.title) .bg { opacity: 0.3; }
 .screen-full.title .bg { opacity: 1; }
 .screen-full.title { align-items: stretch; justify-content: stretch; }

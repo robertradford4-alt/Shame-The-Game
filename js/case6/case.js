@@ -18,7 +18,7 @@ export const CASE = {
     "Cartagena. Captain Ortega arrested {angela} in her family's old house and puts her on the Friday 6 AM flight to Los Angeles, in his custody. Find out who was really behind the 1989 robbery, find out what happened to Tomás Marisol, and get {angela} off that plane before she disappears on the way to it.",
   firstBark: "Three days. Then a plane, and a captain who \"wouldn't want anything to happen to her.\" *(The board is in my suitcase. {peaches} has the lobby computer.)*",
   computerIntro: "HOTEL BÓVEDAS · LOBBY COMPUTER (dial-up)\n\n{peaches}: It screams when it connects. The man at the desk crossed himself.",
-  nextText: 'Ortega is talking, {angela} is free, Tomás has his voice back, and the torn half of a photograph shows Harlan Voss. Chapter 7 is coming: back to Beverly Hills.',
+  nextText: 'Ortega is talking, {angela} is free, Tomás has his voice back, and the torn half of a photograph shows Harlan Voss.',
   /** Losses this chapter adds to the game-over screen. */
   loseText: {
     deadline: 'Friday, 6 AM. The flight left without {angela} on it. There was never a prisoner on the list.',

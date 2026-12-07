@@ -314,8 +314,9 @@ export function mapArt(src = 'assets/ui/map.webp') {
 }
 
 // ---------------------------------------------------------------- Title background
-export function titleArt() {
-  return '<img src="assets/ui/title.webp" alt="" draggable="false">';
+/** Title art for a chapter (assets/ui/title-ch<N>.webp), falling back to the main title art until a chapter has its own. */
+export function titleArt(chapter = 1) {
+  return `<img src="assets/ui/title-ch${chapter}.webp" data-chapter="${chapter}" alt="" draggable="false" onerror="this.onerror=null;this.src='assets/ui/title.webp'">`;
 }
 
 // ---------------------------------------------------------------- Cutscene panels

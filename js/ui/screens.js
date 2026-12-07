@@ -7,6 +7,26 @@ import { renderHud } from './hud.js';
 import { music } from '../audio.js';
 import { CASES } from '../cases.js';
 
+/** Which chapter's title art the next full screen shows. */
+let artChapter = 1;
+
+/** Crossfade the title art to another chapter's (hovering a chapter button). */
+function swapTitleArt(n) {
+  const bg = document.querySelector('#screen-full .bg');
+  if (!bg) return;
+  const imgs = bg.querySelectorAll('img');
+  const top = imgs[imgs.length - 1];
+  if (top && top.dataset.chapter === String(n)) return;
+  bg.insertAdjacentHTML('beforeend', titleArt(n));
+  const img = /** @type {HTMLImageElement} */ (bg.lastElementChild);
+  img.classList.add('fading');
+  // read layout once so the browser sees opacity 0 first, then the transition runs
+  const show = () => { void img.offsetWidth; img.classList.remove('fading'); };
+  if (img.complete) show(); else img.addEventListener('load', show, { once: true });
+  // older layers go once the new one has faded in
+  setTimeout(() => { for (const old of imgs) if (old !== img && old.parentNode && bg.lastElementChild === img) old.remove(); }, 700);
+}
+
 function full(...kids) {
   return fullAs('', ...kids);
 }
@@ -16,7 +36,7 @@ function fullAs(cls, ...kids) {
   music.clear();
   music.ambience(null);
   music.set('title', 'main-title');
-  const el = h('div', { class: 'screen-full ' + cls, id: 'screen-full' }, h('div', { class: 'bg', html: titleArt() }), ...kids);
+  const el = h('div', { class: 'screen-full ' + cls, id: 'screen-full' }, h('div', { class: 'bg', html: titleArt(artChapter) }), ...kids);
   $('#stage').append(el);
   renderHud({ s: null });
   return el;
@@ -29,12 +49,16 @@ export function clear() {
 
 export function showTitle(g) {
   const hasSave = g.hasSave();
+  artChapter = g.savedChapter();
+  const home = artChapter;
   const menu = h('div', { class: 'title-menu' });
   if (hasSave) menu.append(h('button', { class: 'btn', onclick: () => { clear(); g.continueGame(); } }, 'Continue'));
   // one button per chapter; starting one replaces the saved game
   for (const [n, c] of Object.entries(CASES)) {
     menu.append(h('button', {
       class: hasSave || n !== '1' ? 'btn ghost' : 'btn',
+      onmouseenter: () => swapTitleArt(n),
+      onfocus: () => swapTitleArt(n),
       onclick: () => {
         if (hasSave && !confirm(`Start Chapter ${n}? Your saved game will be replaced.`)) return;
         clear();
@@ -42,6 +66,7 @@ export function showTitle(g) {
       },
     }, `Chapter ${n} · ${c.name}`));
   }
+  menu.addEventListener('mouseleave', () => swapTitleArt(home));
   // the game title is painted into the title art; the menu sits under it
   fullAs('title', h('div', { class: 'title-col' },
     menu,
@@ -51,6 +76,7 @@ export function showTitle(g) {
 
 export function showResults(g) {
   const s = g.s;
+  artChapter = s.chapter || 1;
   const grade = s.theoryFails === 0 && s.day <= 3 ? 'A' : s.theoryFails <= 1 && s.day <= 4 ? 'B' : 'C';
   const rows = [
     ['Days on the case', s.day],
@@ -79,6 +105,7 @@ export function showResults(g) {
 }
 
 export function showGameOver(g) {
+  artChapter = g.s.chapter || 1;
   const reasons = {
     burned: fmt("{mendoza}'s crew caught up with you."),
     evicted: 'The landlord changed the locks.',

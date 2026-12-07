@@ -215,6 +215,8 @@ export const g = {
 
   toTitle() { showTitle(g); },
   hasSave() { return !!store.load(); },
+  /** The chapter of the saved game (1 with no save): its title art greets you. */
+  savedChapter() { const s = store.load(); return (s && s.chapter) || 1; },
   clearSave() { store.clearSave(); },
 };
 
